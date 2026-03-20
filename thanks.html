@@ -10,8 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="js/effects.js" as="script">
+  <link rel="preload" href="js/main.js" as="script">
 </head>
 <body>
+  <div class="page-transition"></div>
+  <div class="page-loader"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <canvas id="rain-canvas" style="position:fixed;inset:0;z-index:-2;pointer-events:none;"></canvas>
 
@@ -27,7 +32,7 @@
     </ul>
   </nav>
 
-  <main class="page">
+  <main class="page" id="main-content">
     <section class="hero container" style="text-align: center;">
       <div class="hero__content" style="margin: 0 auto;">
         <p class="label">Signal Confirmed</p>
@@ -57,5 +62,6 @@
 
   <script src="js/effects.js"></script>
   <script src="js/main.js"></script>
+  <script data-goatcounter="https://devportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

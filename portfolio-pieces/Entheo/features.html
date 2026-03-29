@@ -871,6 +871,90 @@
           </div>
         </div>
       </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Chat History</h3>
+        <p class="feature-desc">Your conversations with the Integration Companion are saved and loaded when you return. The AI remembers your last 20 messages, so you can pick up where you left off.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>ChatMessage</code> model in PostgreSQL stores role, content, sessionId, and timestamp per user. Last 20 messages loaded via <code>GET /chat/history</code> and prepended to the Claude API messages array. Full conversation context enables multi-turn reasoning. <code>DELETE /chat/history</code> endpoint for clearing.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Context-Enriched AI</h3>
+        <p class="feature-desc">Every AI feature in Entheo knows about you -- your growth areas, recurring symbols, medications, integration state, and dream patterns. This context makes analyses more accurate and prompts more personal.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>UserContext</code> interface passed to <code>analyzeMood()</code>, <code>analyzeDream()</code>, <code>generateJournalPrompts()</code>. Includes: AI profile themes/growth areas, medications array, days since last session, recent dream symbols, integration state boolean. Profile built from 90 days of cross-domain data (moods, dreams, sessions, integration entries) via <code>updateAIProfile()</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Model Optimization</h3>
+        <p class="feature-desc">Entheo uses three different AI models matched to each task. Fast, affordable models handle structured analysis. Creative models generate prompts and conversations. The most powerful model is reserved for deep pattern analysis on Premium.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            Haiku 4.5 (<code>claude-haiku-4-5-20251001</code>) for mood/dream JSON extraction. Sonnet 4.6 for journal prompts, streaming analysis, AI profile, chat (Plus). Opus 4.6 for longitudinal insights and chat (Premium). Model selection via <code>SubscriptionTier</code> enum.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Entheo Patterns</h3>
+        <p class="feature-desc">A separate research engine that discovers what the aggregate, anonymized data across all users reveals -- patterns that may validate indigenous knowledge, validate Western research, or discover something entirely new that neither tradition named.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            Anonymous aggregate queries across 10 data domains (mood x substance, mood x moon, dream themes, body regions, integration practices, session outcomes, etc.) with k-anonymity minimum of 10 users per cohort. Claude synthesizes cross-domain patterns, tagged as validating-indigenous, validating-Western, or novel.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Knowledge Bridges</h3>
+        <p class="feature-desc">14 mapped parallels showing how indigenous practices predate their Western psychological 'discoveries' by thousands of years -- and where indigenous understanding remains more advanced. Explore them in the Knowledge section.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            Structured data in <code>knowledge-bridges.ts</code> mapping 14 practices across 9 categories (consciousness, healing, bodywork, dreamwork, ecology, ceremony, pharmacology, psychology, community). Each bridge documents indigenous practice (peoples, age, description), Western parallel (discoverer, year), connection narrative, indigenous advantage, and modern validation citations.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Clear Chat History</h3>
+        <p class="feature-desc">Clear your conversation history with the Integration Companion anytime. A simple button in the chat header lets you start fresh while keeping your AI profile intact.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>DELETE /chat/history</code> endpoint deletes all <code>ChatMessage</code> records for the user. Frontend confirms via dialog, calls <code>api.clearChatHistory()</code>, clears local state, shows toast.
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ═══════════════════════════════════════════
@@ -1340,6 +1424,20 @@
         <div class="feature-technical">
           <div class="feature-technical-inner">
             The outcome assessment is a structured form with both quantitative scales (life satisfaction, specific domain ratings) and qualitative free-text sections. Results are compared against baseline measurements taken pre-session. The delta is stored and used by the AI user model to refine future integration protocols and session preparation guidance.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Reciprocal Action Tracking</h3>
+        <p class="feature-desc">After a session, integration isn't just about what you learned -- it's about what you give back. Track your reciprocal actions: donations, service, offerings, plantings, or however you honor what the medicine showed you.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>reciprocalActions String[]</code> field on <code>IntegrationEntry</code> model. Collected via comma-separated input in the integration form, saved alongside insights/challenges/practices, displayed as tags. Integration prompts ask about reciprocity on days 2, 7, and 30.
           </div>
         </div>
       </div>
@@ -1926,6 +2024,48 @@
           </div>
         </div>
       </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Toast Notifications</h3>
+        <p class="feature-desc">Every action gives you instant visual feedback. Saving an entry, completing a quest, or encountering an error all show a brief, animated notification that slides in and dismisses itself.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            ToastProvider context with <code>useToast()</code> hook. Three variants (success/error/info) with auto-dismiss timers, animated progress bars, and column-reverse stacking (max 3 visible). Uses CSS <code>@keyframes slideInRight</code> with 300ms ease-out. Accessible via <code>aria-live='polite'</code> and <code>role='alert'</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Keyboard Shortcuts</h3>
+        <p class="feature-desc">Power users can navigate instantly with keyboard shortcuts. Press Cmd+K to jump to search, Cmd+J to start a new journal entry, or Cmd+/ to see all available shortcuts in a help overlay.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            Global <code>keydown</code> listener via <code>useEffect</code> in KeyboardShortcuts component. Shortcuts use Cmd (Mac) or Ctrl (Windows/Linux) modifier detection via <code>event.metaKey || event.ctrlKey</code>. Help modal uses <code>backdrop-filter: blur(12px)</code> overlay. Mounted in app layout, closes on Escape or route change.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Micro-Interactions</h3>
+        <p class="feature-desc">Cards lift slightly when you hover over them. Icons gently scale up. Lists highlight as you browse. These tiny touches make the interface feel alive and responsive to your presence.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            CSS utility classes: <code>.card-hover</code> (translateY(-2px) + box-shadow), <code>.icon-hover</code> (scale(1.15) with spring easing cubic-bezier(0.34, 1.56, 0.64, 1)), <code>.list-item-hover</code> (background transition), <code>.animate-slide-up</code> (translateY(16px) entrance). Applied across 15+ pages.
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ═══════════════════════════════════════════
@@ -2035,6 +2175,76 @@
           </div>
         </div>
       </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">httpOnly Cookie Auth</h3>
+        <p class="feature-desc">Your login tokens are stored in secure, httpOnly cookies that JavaScript cannot read. This protects against XSS attacks -- even if malicious code runs on the page, it can't steal your session.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            Access token (15min TTL) and refresh token (7d TTL) set as <code>httpOnly</code> cookies with <code>Secure</code> flag in production, <code>SameSite=None</code> for cross-origin. Server reads from cookie or Authorization header (backwards-compatible with mobile). Session marker cookie (<code>entheo_session</code>) for Next.js edge middleware auth guard.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Webhook Signature Verification</h3>
+        <p class="feature-desc">Payment notifications from Stripe are cryptographically verified before being processed. This prevents anyone from faking a payment to get free Premium access.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>stripe.webhooks.constructEvent()</code> validates the <code>stripe-signature</code> header against <code>STRIPE_WEBHOOK_SECRET</code>. Raw body preserved via <code>express.raw()</code> middleware mounted before <code>express.json()</code>. Invalid signatures return 400.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Change Password</h3>
+        <p class="feature-desc">Change your password anytime from your profile. Your old password is verified first, and all other devices are automatically signed out for security.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            POST <code>/auth/change-password</code> validates current password via <code>bcrypt.compare()</code>, hashes new password with bcrypt (12 rounds), revokes all refresh tokens via <code>updateMany</code>, and audits the action.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Change Email</h3>
+        <p class="feature-desc">Update your email address from your profile. Requires your password for verification. Your new email will need to be verified before it's fully active.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            PUT <code>/user/email</code> validates password, checks for duplicate emails, updates the record, and sets <code>emailVerified</code> to false pending re-verification.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Subscription Enforcement</h3>
+        <p class="feature-desc">Premium features automatically check your subscription status. If your plan expires, you'll be prompted to renew rather than losing access mid-session.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>requireSubscription()</code> middleware checks <code>subscriptionTier</code> and <code>subscriptionExpiresAt</code> on the User record. Returns 403 with <code>requiredTier</code> if the user's effective tier is below the minimum. Applied to premium API routes.
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ═══════════════════════════════════════════
@@ -2102,6 +2312,20 @@
           </div>
         </div>
       </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">Shared Report Viewer</h3>
+        <p class="feature-desc">When you share a report with a practitioner or friend, they see a clean, standalone page with your selected data -- journal entries, sessions, mood trends, or dose logs. Links expire automatically for privacy.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            Public <code>/shared/[token]</code> page fetches from <code>GET /share/:token</code> API. Displays journal entries (decrypted), sessions with integration entries, mood analyses, and dose logs based on the report's include flags. Shows expiration status. No authentication required.
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ═══════════════════════════════════════════
@@ -2152,6 +2376,34 @@
         <div class="feature-technical">
           <div class="feature-technical-inner">
             Offline support uses a service worker with a cache-first strategy for static assets and a network-first strategy for API calls with IndexedDB fallback. The <code>navigator.onLine</code> property and <code>online</code>/<code>offline</code> events drive the UI indicator. Offline-created data is queued in IndexedDB and synced via a background sync registration when connectivity returns.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">CI/CD Pipeline</h3>
+        <p class="feature-desc">Every code change is automatically checked before it goes live. Type errors are caught, tests run against a real database, and the web app is built to verify nothing is broken.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            GitHub Actions workflow with 3 jobs: lint-and-typecheck (<code>tsc --noEmit</code> for server + web), test-server (PostgreSQL 16 service container, <code>prisma migrate deploy</code>, <code>vitest run</code>), build-web (<code>turbo run build</code>). Triggers on push/PR to master.
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <h3 class="feature-name">S3-Ready Storage</h3>
+        <p class="feature-desc">Audio recordings from ceremony mode can be stored in cloud storage (AWS S3 or Cloudflare R2) instead of the database. This scales better for apps with many users recording voice notes.</p>
+        <button class="feature-toggle" onclick="toggleTech(this)">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="feature-technical">
+          <div class="feature-technical-inner">
+            <code>StorageService</code> interface with <code>LocalStorage</code> (base64 inline, default) and <code>S3Storage</code> (dynamic import of <code>@aws-sdk/client-s3</code>) implementations. Factory function selects based on <code>S3_BUCKET</code> env var. References stored as 'inline:base64' or 's3:key' prefixes. Backwards-compatible with existing data.
           </div>
         </div>
       </div>
@@ -2209,14 +2461,14 @@
             <tr>
               <th>Feature</th>
               <th>Free</th>
-              <th class="highlight">Voyager</th>
-              <th>Entheos</th>
+              <th class="highlight">Plus</th>
+              <th>Premium</th>
             </tr>
             <tr class="price-row">
               <td></td>
               <td>$0</td>
-              <td class="highlight">$9/mo</td>
-              <td>$19/mo</td>
+              <td class="highlight">$4.99/mo</td>
+              <td>$9.99/mo</td>
             </tr>
           </thead>
           <tbody>

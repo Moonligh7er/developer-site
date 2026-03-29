@@ -60,13 +60,12 @@ a:hover{color:var(--purple)}
 .card p,.card li{color:var(--gray);font-size:.95rem}
 .card ul{list-style:none;padding:0}
 .card ul li{padding:6px 0;padding-left:20px;position:relative}
-.card ul li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-size:.85rem}
+.card ul li::before{content:'\2192';position:absolute;left:0;color:var(--cyan);font-size:.85rem}
 
 /* ── Feature rows ── */
 .persona-block{margin-bottom:60px}
 .persona-block h3{font-size:1.5rem;margin-bottom:8px}
 .persona-block h3 span{color:var(--cyan)}
-.persona-sub{color:var(--gray);margin-bottom:24px;font-size:1rem}
 
 /* ── Stats strip ── */
 .stats{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;margin:50px 0}
@@ -79,15 +78,16 @@ a:hover{color:var(--purple)}
 .pill{background:var(--bg3);border:1px solid rgba(255,255,255,.08);padding:6px 16px;border-radius:20px;font-size:.82rem;color:var(--gray);white-space:nowrap}
 
 /* ── Pricing ── */
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:40px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-top:40px}
 .price-card{background:var(--bg2);border-radius:16px;padding:40px 32px;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
 .price-card.featured{border-color:var(--cyan);box-shadow:var(--glow-cyan)}
 .price-card.featured::before{content:'MOST POPULAR';position:absolute;top:16px;right:-34px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:var(--bg);font-size:.65rem;font-weight:700;padding:4px 40px;transform:rotate(45deg);letter-spacing:1px}
+.price-card.elite{border-color:var(--purple);box-shadow:var(--glow-purple)}
 .price-amount{font-size:2.8rem;font-weight:800;margin:16px 0 4px}
 .price-period{color:var(--gray);font-size:.9rem;margin-bottom:24px}
 .price-card ul{list-style:none;padding:0;margin-bottom:32px}
 .price-card ul li{padding:8px 0;padding-left:24px;position:relative;color:var(--gray);font-size:.93rem}
-.price-card ul li::before{content:'✓';position:absolute;left:0;color:var(--cyan);font-weight:700}
+.price-card ul li::before{content:'\2713';position:absolute;left:0;color:var(--cyan);font-weight:700}
 
 /* ── Final CTA ── */
 .final-cta{text-align:center;padding:120px 24px;position:relative}
@@ -127,7 +127,7 @@ footer .copy{margin-top:14px}
 </head>
 <body>
 
-<!-- ═══════════════════ HERO ═══════════════════ -->
+<!-- HERO -->
 <section class="hero">
   <div class="hero-content fade-up">
     <p class="section-label">Filament</p>
@@ -135,12 +135,12 @@ footer .copy{margin-top:14px}
     <p>The only platform that teaches you to persuade, detects when others persuade you, and gives you the tools to design and counter full-scale influence operations.</p>
     <div class="hero-btns">
       <a href="#pricing" class="btn btn-primary">Start Free</a>
-      <a href="#features" class="btn btn-secondary">See All Features</a>
+      <a href="#features" class="btn btn-secondary">See All 69+ Features</a>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════ THE PROBLEM ═══════════════════ -->
+<!-- THE PROBLEM -->
 <section class="section" style="background:var(--bg2)">
   <div class="container">
     <p class="section-label">Pain Point Amplification</p>
@@ -154,7 +154,7 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ WHAT MAKES THIS DIFFERENT ═══════════════════ -->
+<!-- WHAT MAKES THIS DIFFERENT -->
 <section class="section">
   <div class="container">
     <p class="section-label">Authority + Social Proof</p>
@@ -163,7 +163,7 @@ footer .copy{margin-top:14px}
 
     <div class="stats">
       <div class="stat"><div class="stat-number grad-text">271</div><div class="stat-label">Persuasion Techniques</div></div>
-      <div class="stat"><div class="stat-number grad-text">10</div><div class="stat-label">Categories</div></div>
+      <div class="stat"><div class="stat-number grad-text">69+</div><div class="stat-label">Features across 9 Categories</div></div>
       <div class="stat"><div class="stat-number grad-text">9</div><div class="stat-label">Content Channels</div></div>
       <div class="stat"><div class="stat-number grad-text">Real</div><div class="stat-label">NLP &amp; Graph Algorithms</div></div>
     </div>
@@ -191,7 +191,7 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ FEATURES BY PERSONA ═══════════════════ -->
+<!-- FEATURES BY PERSONA -->
 <section class="section" id="features" style="background:var(--bg2)">
   <div class="container">
     <p class="section-label">Feature Showcase</p>
@@ -330,15 +330,17 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ INTELLIGENCE LAYER ═══════════════════ -->
+<!-- INTELLIGENCE LAYER -->
 <section class="section">
   <div class="container">
     <p class="section-label">The Intelligence Layer</p>
     <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;margin-bottom:12px">Not Just Another AI Wrapper. <span class="grad-text">Real Computation.</span></h2>
     <div class="divider"></div>
-    <p style="color:var(--gray);max-width:660px;margin-bottom:30px">Every analysis separates computed metrics from AI interpretation. You always know what's math and what's model.</p>
+    <p style="color:var(--gray);max-width:660px;margin-bottom:16px">Powered by Claude Sonnet 4.6 for PRO/ELITE users and Claude Haiku 4.5 for free-tier users. Every analysis separates computed metrics from AI interpretation. You always know what's math and what's model.</p>
 
     <div class="tech-pills">
+      <span class="pill">Claude Sonnet 4.6</span>
+      <span class="pill">Claude Haiku 4.5</span>
       <span class="pill">PageRank</span>
       <span class="pill">Brandes Centrality</span>
       <span class="pill">Louvain Community Detection</span>
@@ -359,7 +361,7 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ SECURITY ═══════════════════ -->
+<!-- SECURITY -->
 <section class="section" style="background:var(--bg2)">
   <div class="container">
     <p class="section-label">Trust Building</p>
@@ -385,7 +387,7 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ ETHICS ═══════════════════ -->
+<!-- ETHICS -->
 <section class="section">
   <div class="container" style="text-align:center;max-width:720px">
     <p class="section-label">The Ethics Layer</p>
@@ -398,7 +400,7 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ PRICING ═══════════════════ -->
+<!-- PRICING -->
 <section class="section" id="pricing" style="background:var(--bg2)">
   <div class="container">
     <p class="section-label" style="text-align:center">Pricing</p>
@@ -414,7 +416,7 @@ footer .copy{margin-top:14px}
         <ul>
           <li>Full library of 271 persuasion techniques</li>
           <li>Core analysis tools</li>
-          <li>Limited daily AI usage</li>
+          <li>Limited daily AI usage (Haiku 4.5)</li>
           <li>Technique search and browsing</li>
           <li>Basic persuasion analysis</li>
           <li>Community access</li>
@@ -425,10 +427,10 @@ footer .copy{margin-top:14px}
       <div class="price-card featured">
         <p class="section-label">Pro</p>
         <div class="price-amount grad-text">$9.99</div>
-        <p class="price-period">per month</p>
+        <p class="price-period">per month &middot; $99.99/year</p>
         <ul>
           <li>Everything in Free</li>
-          <li>Unlimited AI analysis</li>
+          <li>Unlimited AI analysis (Sonnet 4.6)</li>
           <li>Full campaign design suite</li>
           <li>OSINT collection &amp; network mapping</li>
           <li>Content generation across 9 channels</li>
@@ -439,13 +441,30 @@ footer .copy{margin-top:14px}
         </ul>
         <a href="#" class="btn btn-primary" style="width:100%">Start Free Trial</a>
       </div>
+      <!-- Elite -->
+      <div class="price-card elite">
+        <p class="section-label">Elite</p>
+        <div class="price-amount grad-text">$29.99</div>
+        <p class="price-period">per month &middot; $249.99/year</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Maximum AI limits (Sonnet 4.6)</li>
+          <li>Priority support</li>
+          <li>Extended context &amp; history</li>
+          <li>Advanced PSYOP frameworks</li>
+          <li>Custom influence models</li>
+          <li>Bulk analysis &amp; batch processing</li>
+          <li>Early access to new features</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%;background:linear-gradient(135deg,var(--purple),#5b48ce)">Go Elite</a>
+      </div>
     </div>
 
-    <p class="meta-note" style="margin-top:36px;max-width:700px;margin-left:auto;margin-right:auto;text-align:center">(Anchoring: we showed you Free first so $9.99/mo feels trivially small by comparison. The "MOST POPULAR" badge uses Bandwagon Effect. Techniques #1 and #3.)</p>
+    <p class="meta-note" style="margin-top:36px;max-width:700px;margin-left:auto;margin-right:auto;text-align:center">(Anchoring: we showed you Free first so $9.99/mo feels trivially small by comparison. The "MOST POPULAR" badge uses Bandwagon Effect. And the Elite tier creates a decoy effect that makes Pro look like the smart choice. Techniques #1, #3, and #19.)</p>
   </div>
 </section>
 
-<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+<!-- FINAL CTA -->
 <section class="final-cta">
   <div class="container">
     <h2><span class="grad-text">Join Thousands of Communicators, Analysts, and Strategists</span></h2>
@@ -455,7 +474,7 @@ footer .copy{margin-top:14px}
   </div>
 </section>
 
-<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<!-- FOOTER -->
 <footer>
   <div>
     <a href="/terms.html">Terms of Service</a>

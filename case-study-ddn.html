@@ -50,8 +50,8 @@
     .case-study .dim { color: var(--text-dim); }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin: 2rem 0; }
     .stat-block { border: 1px solid var(--border); padding: 1.25rem; background: var(--surface); }
-    .stat-block__number { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; color: var(--teal); line-height: 1; }
-    .stat-block__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem; }
+    .case-study .stat-block__number { font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; color: var(--teal); line-height: 1; margin-bottom: 0; }
+    .case-study .stat-block__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-top: 0.5rem; }
     .challenge-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; margin: 2rem 0; }
     .challenge-list li { padding-left: 1.5rem; position: relative; }
     .challenge-list li::before { content: '\25B8'; position: absolute; left: 0; color: var(--violet); font-size: 0.8rem; }
@@ -70,7 +70,8 @@
     .persona__name { color: var(--teal); font-family: var(--font-display); font-weight: 400; font-size: 1rem; }
     .persona__title { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
     .persona__desc { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; line-height: 1.6; }
-    @media (max-width: 768px) { .case-study__header { padding: 5rem 0 2rem; } .stat-grid { grid-template-columns: repeat(2, 1fr); } .case-study__meta { gap: 1rem; } }
+    @media (max-width: 768px) { .case-study__header { padding: 5rem 0 2rem; } .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat-block__label { overflow-wrap: anywhere; } .case-study__meta { gap: 1rem; } }
+    @media (max-width: 480px) { .stat-block { padding: 1rem 0.75rem; } .case-study .stat-block__label { letter-spacing: 0.05em; } }
   </style>
 </head>
 <body>

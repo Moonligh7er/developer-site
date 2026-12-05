@@ -72,11 +72,11 @@
       border: 1px solid var(--border); padding: 1.25rem;
       background: var(--surface);
     }
-    .stat-block__number {
+    .case-study .stat-block__number {
       font-family: var(--font-display); font-size: 1.8rem;
-      font-weight: 300; color: var(--teal); line-height: 1;
+      font-weight: 300; color: var(--teal); line-height: 1; margin-bottom: 0;
     }
-    .stat-block__label {
+    .case-study .stat-block__label {
       font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.1em; text-transform: uppercase;
       color: var(--text-dim); margin-top: 0.5rem;
@@ -127,8 +127,13 @@
 
     @media (max-width: 768px) {
       .case-study__header { padding: 5rem 0 2rem; }
-      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-block__label { overflow-wrap: anywhere; }
       .case-study__meta { gap: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .stat-block { padding: 1rem 0.75rem; }
+      .case-study .stat-block__label { letter-spacing: 0.05em; }
     }
   </style>
 </head>
@@ -224,7 +229,7 @@
           </div>
           <div class="stat-block">
             <p class="stat-block__number">3</p>
-            <p class="stat-block__label">Target Surfaces (Web/iOS/Android)</p>
+            <p class="stat-block__label">Target Surfaces (Web/<wbr>iOS/<wbr>Android)</p>
           </div>
           <div class="stat-block">
             <p class="stat-block__number">$0</p>

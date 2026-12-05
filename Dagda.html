@@ -375,6 +375,7 @@ a:hover { color: #33e8be; }
 }
 .safeguard-level:hover { border-color: var(--border-hover); }
 .safeguard-level.active { border-color: var(--accent-teal); }
+.safeguard-level:focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
 .safeguard-num {
   font-size: 1.4rem; font-weight: 700; min-width: 32px;
   text-align: center;
@@ -1114,7 +1115,7 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
     </div>
 
     <div class="safeguard-viz reveal">
-      <div class="safeguard-level active" data-level="5" onclick="toggleSafeguard(this)">
+      <div class="safeguard-level active" data-level="5" role="button" tabindex="0" aria-expanded="true" onclick="toggleSafeguard(this)">
         <div class="safeguard-num" style="color:var(--green)">5</div>
         <div class="safeguard-name" style="color:var(--green)">FORTRESS</div>
         <div class="safeguard-bar-wrap">
@@ -1127,7 +1128,7 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
           </div>
         </div>
       </div>
-      <div class="safeguard-level" data-level="4" onclick="toggleSafeguard(this)">
+      <div class="safeguard-level" data-level="4" role="button" tabindex="0" aria-expanded="false" onclick="toggleSafeguard(this)">
         <div class="safeguard-num" style="color:#4ade80">4</div>
         <div class="safeguard-name" style="color:#4ade80">VIGILANT</div>
         <div class="safeguard-bar-wrap">
@@ -1140,7 +1141,7 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
           </div>
         </div>
       </div>
-      <div class="safeguard-level" data-level="3" onclick="toggleSafeguard(this)">
+      <div class="safeguard-level" data-level="3" role="button" tabindex="0" aria-expanded="false" onclick="toggleSafeguard(this)">
         <div class="safeguard-num" style="color:var(--amber)">3</div>
         <div class="safeguard-name" style="color:var(--amber)">BALANCED</div>
         <div class="safeguard-bar-wrap">
@@ -1153,7 +1154,7 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
           </div>
         </div>
       </div>
-      <div class="safeguard-level" data-level="2" onclick="toggleSafeguard(this)">
+      <div class="safeguard-level" data-level="2" role="button" tabindex="0" aria-expanded="false" onclick="toggleSafeguard(this)">
         <div class="safeguard-num" style="color:var(--orange)">2</div>
         <div class="safeguard-name" style="color:var(--orange)">UNLOCKED</div>
         <div class="safeguard-bar-wrap">
@@ -1166,7 +1167,7 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
           </div>
         </div>
       </div>
-      <div class="safeguard-level" data-level="1" onclick="toggleSafeguard(this)">
+      <div class="safeguard-level" data-level="1" role="button" tabindex="0" aria-expanded="false" onclick="toggleSafeguard(this)">
         <div class="safeguard-num" style="color:var(--red)">1</div>
         <div class="safeguard-name" style="color:var(--red)">ARENA</div>
         <div class="safeguard-bar-wrap">
@@ -1513,9 +1514,20 @@ document.querySelectorAll('.mode-tab').forEach(tab => {
 // ── Safeguard toggle ───────────────────────────────────────────────
 function toggleSafeguard(el) {
   const wasActive = el.classList.contains('active');
-  document.querySelectorAll('.safeguard-level').forEach(l => l.classList.remove('active'));
-  if (!wasActive) el.classList.add('active');
+  document.querySelectorAll('.safeguard-level').forEach(l => {
+    l.classList.remove('active');
+    l.setAttribute('aria-expanded', 'false');
+  });
+  if (!wasActive) {
+    el.classList.add('active');
+    el.setAttribute('aria-expanded', 'true');
+  }
 }
+document.querySelectorAll('.safeguard-level').forEach(l => {
+  l.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSafeguard(l); }
+  });
+});
 
 // ── Hero terminal typing effect ────────────────────────────────────
 const scenarios = [

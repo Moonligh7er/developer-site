@@ -605,6 +605,7 @@ a:hover { color: #33e8be; }
 .footer-copy { font-size: 0.7rem; color: var(--text-muted); max-width: 500px; margin: 0 auto; }
 /* Link-styled buttons keep their own text colour on hover */
 a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
+.skip-link{position:absolute;top:-100%;left:1rem;padding:0.75rem 1.5rem;background:#00d4aa;color:#07070d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;z-index:10000;transition:top .2s ease;text-decoration:none}.skip-link:focus{top:.5rem}
 </style>
 <style>
 .msl-backlink:hover, .msl-backlink:focus-visible { color: #00d4aa !important; border-color: rgba(0, 212, 170, 0.5) !important; }
@@ -612,6 +613,7 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
 
 <a href="portfolio.html" class="msl-backlink" style="position:fixed;left:16px;bottom:16px;z-index:1000;display:inline-block;padding:6px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;font-weight:400;line-height:1.4;letter-spacing:0.04em;text-transform:none;color:#7a7a90;background:#07070d;border:1px solid rgba(122,122,144,0.3);border-radius:6px;text-decoration:none;">&larr; Moonlit Social Labs portfolio</a>
 
@@ -633,6 +635,8 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
     <li><a href="#status">Status</a></li>
   </ul>
 </nav>
+
+<main id="main">
 
 <!-- ═══ HERO ═══ -->
 <section class="hero">
@@ -1417,6 +1421,8 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ═══ FOOTER ═══ -->
 <footer class="footer">

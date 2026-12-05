@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility | Moonlit Social Labs</title>
+  <meta name="description" content="How this site works for people with disabilities, the known issues, and how to tell me about a barrier.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" type="image/png" href="img/moonlit-logo.png">
+  <link rel="canonical" href="https://moonligh7er.github.io/developer-site/accessibility.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Accessibility | Moonlit Social Labs">
+  <meta property="og:description" content="How this site works for people with disabilities, the known issues, and how to tell me about a barrier.">
+  <meta property="og:url" content="https://moonligh7er.github.io/developer-site/accessibility.html">
+  <meta property="og:image" content="https://moonligh7er.github.io/developer-site/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="js/effects.js" as="script">
+  <link rel="preload" href="js/main.js" as="script">
+  <style>
+    .a11y { max-width: 46rem; }
+    .a11y h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; color: var(--text-bright); margin: 2.5rem 0 0.75rem; }
+    .a11y p, .a11y li { color: var(--text-primary); line-height: 1.75; }
+    .a11y > p { margin-bottom: 1rem; }
+    .a11y ul { padding-left: 1.25rem; margin: 0.5rem 0; }
+    .a11y li { margin-bottom: 0.4rem; }
+    .a11y a { color: var(--teal); }
+    .a11y table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.9rem; }
+    .a11y caption { text-align: left; color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .a11y th, .a11y td { border: 1px solid var(--border-glow); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; color: var(--text-primary); }
+    .a11y th { color: var(--text-bright); font-weight: 500; background: var(--surface); }
+    .a11y .hint { color: var(--text-secondary); font-size: 0.85rem; margin: 0.2rem 0 0.4rem; }
+    .a11y .connect-form { margin-top: 1rem; }
+    .a11y .meta { color: var(--text-secondary); font-size: 0.85rem; margin-top: 2.5rem; }
+  </style>
+</head>
+<body>
+  <div class="page-transition"></div>
+  <div class="page-loader"></div>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <canvas id="rain-canvas" style="position:fixed;inset:0;z-index:-2;pointer-events:none;" aria-hidden="true"></canvas>
+
+  <nav class="nav" role="navigation" aria-label="Main">
+    <a href="index.html" class="nav__logo"><img src="img/moonlit-logo.png" alt="Moonlit Social Labs" class="nav__logo-img"><span class="logo-accent">dev</span>://portfolio</a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">[=]</button>
+    <ul class="nav__links">
+      <li><a href="index.html" class="nav__link">Home</a></li>
+      <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+      <li><a href="free-tools.html" class="nav__link">Free Tools</a></li>
+      <li><a href="about.html" class="nav__link">About</a></li>
+      <li><a href="lab.html" class="nav__link">Lab</a></li>
+      <li><a href="connect.html" class="nav__link">Connect</a></li>
+    </ul>
+  </nav>
+
+  <main class="page" id="main-content">
+    <section class="section--hero container">
+      <div class="reveal">
+        <p class="label">Statement</p>
+        <h1 class="heading-xl">Accessibility</h1>
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top: 0;">
+      <div class="a11y">
+      <p>
+        I want everyone to be able to use this site and its free tools, including people who use
+        a screen reader, a keyboard, voice control, magnification or captions.
+      </p>
+      <p>
+        This statement covers this site (moonligh7er.github.io/developer-site) and the one-page
+        site at moonligh7er.github.io. The apps linked from the portfolio run on their own sites
+        and aren&rsquo;t covered here.
+      </p>
+
+      <h2>Conformance status</h2>
+      <p>
+        This site <strong>partially conforms</strong> to the
+        <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2</a>
+        at level AA. Partially conforms means some parts don&rsquo;t fully conform yet. They&rsquo;re
+        listed below, with what I&rsquo;m doing about them.
+      </p>
+
+      <h2>What&rsquo;s in place</h2>
+      <ul>
+        <li>Links, buttons and form fields show a visible focus outline when you move through them with a keyboard.</li>
+        <li>Pages with a navigation bar have a &ldquo;Skip to content&rdquo; link as the first thing you reach with Tab.</li>
+        <li>The animated backgrounds are decoration. When your device&rsquo;s &ldquo;reduce motion&rdquo; setting is on, animations on this site stop or hold still.</li>
+        <li>Text is at least 12 pixels at normal zoom, and pages can be zoomed further in your browser.</li>
+        <li>The contact forms have labels and accept autofill. Spam protection is a hidden field, not a puzzle.</li>
+        <li>No cookies, no ads, and no sign-up to use the free tools.</li>
+      </ul>
+
+      <h2>Known issues</h2>
+      <table>
+        <caption>Known issues as of 5 December 2026</caption>
+        <thead>
+          <tr><th scope="col">Where</th><th scope="col">What&rsquo;s wrong</th><th scope="col">Workaround</th><th scope="col">Fix expected</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pages with an animated background</td>
+            <td>There&rsquo;s no button on the page to pause the background animation (WCAG 2.2.2, Pause, Stop, Hide).</td>
+            <td>Turn on your device&rsquo;s reduce-motion setting and the animation holds still. Windows: Settings &gt; Accessibility &gt; Visual effects &gt; Animation effects (off). Mac: System Settings &gt; Accessibility &gt; Display &gt; Reduce motion. iPhone: Settings &gt; Accessibility &gt; Motion &gt; Reduce Motion. Android: Settings &gt; Accessibility &gt; Remove animations.</td>
+            <td>Not scheduled yet</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Compatibility</h2>
+      <p>
+        The site is built for current versions of Chrome, Edge, Firefox and Safari. It hasn&rsquo;t yet
+        been tested with screen readers (NVDA, VoiceOver or TalkBack).
+      </p>
+
+      <h2>How I checked</h2>
+      <p>
+        This is a self-evaluation. On 5 December 2026 I ran an automated scan of the site&rsquo;s code
+        for accessibility problems and fixed what it found on published pages. I also checked every
+        page at phone and desktop widths for text under 12 pixels. Still to do: a
+        keyboard-only walk-through, screen-reader testing, 200% and 400% zoom, and a colour-contrast
+        check. The site hasn&rsquo;t been audited by an outside firm.
+      </p>
+
+      <h2>Tell me about a barrier</h2>
+      <p>
+        If something stops you from using this site, please tell me. I read every message and usually
+        reply within 2&ndash;5 business days. That&rsquo;s an average, not a promise. If you need something
+        in another format, ask here too.
+      </p>
+      <form class="connect-form" action="https://formspree.io/f/xqeyngwv" method="POST">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Accessibility: developer site">
+        <input type="hidden" name="_next" value="https://moonligh7er.github.io/developer-site/thanks.html">
+        <input type="hidden" name="form_type" value="accessibility">
+        <div class="form-group">
+          <label for="a11y-email">Your email</label>
+          <p class="hint" id="a11y-email-hint">So I can reply. It&rsquo;s used for nothing else.</p>
+          <input type="email" id="a11y-email" name="email" autocomplete="email" required aria-describedby="a11y-email-hint">
+        </div>
+        <div class="form-group">
+          <label for="a11y-page">Page (optional)</label>
+          <input type="text" id="a11y-page" name="page">
+        </div>
+        <div class="form-group">
+          <label for="a11y-message">What happened?</label>
+          <p class="hint" id="a11y-message-hint">Include your device and any assistive technology you use, if you&rsquo;re happy to.</p>
+          <textarea id="a11y-message" name="message" required aria-describedby="a11y-message-hint"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary">Send</button>
+      </form>
+
+      <p class="meta">Written on 5 December 2026. Last reviewed on 5 December 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">
+      <span class="footer-accent">&#9671;</span> Transmitting from local spacetime
+      <span class="footer-accent">&#9671;</span>
+    </p>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="privacy.html">Privacy</a><span aria-hidden="true">&middot;</span>
+      <a href="terms.html">Terms</a><span aria-hidden="true">&middot;</span>
+      <a href="accessibility.html" aria-current="page">Accessibility</a><span aria-hidden="true">&middot;</span>
+      <a href="https://ko-fi.com/moonlitsociallabs" target="_blank" rel="noopener" class="footer__support">&#9825; Support the work</a>
+    </nav>
+    <p class="footer__fine">No cookies. No ads. One anonymous page counter.<br>&copy; 2025&ndash;2026 Moonlit Social Labs&trade;</p>
+  </footer>
+
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/player.js"></script>
+  <script data-goatcounter="https://moonlitsociallabsportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

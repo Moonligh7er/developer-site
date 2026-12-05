@@ -45,18 +45,18 @@
   <style>
     .ad-container { max-width: 900px; margin: 1rem auto; text-align: center; min-height: 90px; }
     .calc-standalone-wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-    .calc-breadcrumb { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; }
+    .calc-breadcrumb { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; }
     .calc-breadcrumb a { color: var(--teal); text-decoration: none; }
     .calc-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem; margin-bottom: 2rem; }
     .calc-card h1 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; color: var(--text-bright); margin-bottom: 0.75rem; }
-    .calc-subhead { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet); margin: 1.5rem 0 0.75rem; }
+    .calc-subhead { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet); margin: 1.5rem 0 0.75rem; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-group label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
+    .form-group label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); }
     .form-group input, .form-group select, .form-group textarea { font-family: var(--font-mono); font-size: 0.95rem; background: var(--deep); border: 1px solid var(--border); color: var(--text-primary); padding: 0.65rem 0.85rem; outline: none; width: 100%; box-sizing: border-box; }
     .form-group textarea { min-height: 80px; resize: vertical; }
     .form-group input[type=color] { padding: 0.2rem; height: 42px; cursor: pointer; }
-    .form-group .hint { font-size: 0.7rem; color: var(--text-dim); }
+    .form-group .hint { font-size: 0.75rem; color: var(--text-dim); }
     .calc-btn { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; background: transparent; border: 1px solid var(--teal); color: var(--teal); padding: 0.75rem 2rem; cursor: pointer; }
     .calc-btn:hover { background: var(--teal-glow); box-shadow: 0 0 20px var(--teal-dim); color: var(--text-bright); }
     .calc-btn--secondary { border-color: var(--border); color: var(--text-secondary); }
@@ -66,7 +66,7 @@
     .qr-preview { padding: 1.5rem; background: var(--deep); border: 1px solid var(--border); text-align: center; }
     .qr-preview canvas { display: block; margin: 0 auto; max-width: 100%; height: auto; }
     .mode-tabs { display: flex; gap: 0.25rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .mode-tab { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 0.85rem; background: var(--deep); border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer; }
+    .mode-tab { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5rem 0.85rem; background: var(--deep); border: 1px solid var(--border); color: var(--text-secondary); cursor: pointer; }
     .mode-tab.active { border-color: var(--teal); color: var(--teal); background: var(--teal-glow); }
     .mode-panel { display: none; }
     .mode-panel.active { display: block; }
@@ -74,9 +74,9 @@
     .contrast-warn.visible { display: block; }
     .inline-warn { padding: 0.75rem 1rem; margin: 1rem 0; border: 1px solid var(--amber); background: rgba(245, 158, 11, 0.05); color: var(--text-secondary); font-size: 0.85rem; }
     .calc-other { max-width: 900px; margin: 3rem auto 0; padding: 2rem; border: 1px solid var(--border); background: var(--surface); }
-    .calc-other__title { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; }
+    .calc-other__title { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; }
     .calc-other__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem; }
-    .calc-other__link { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-secondary); text-decoration: none; padding: 0.55rem 0.75rem; border: 1px solid var(--border); text-align: center; }
+    .calc-other__link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); text-decoration: none; padding: 0.55rem 0.75rem; border: 1px solid var(--border); text-align: center; }
     .calc-other__link:hover { color: var(--teal); border-color: var(--teal); }
     .calc-error { color: var(--rose); font-family: var(--font-mono); font-size: 0.8rem; margin-top: 0.5rem; display: none; }
     .calc-error.visible { display: block; }
@@ -149,7 +149,7 @@
             <div class="form-group"><label for="wifiEnc">Security</label>
               <select id="wifiEnc"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP (old)</option><option value="nopass">None (open network)</option></select>
             </div>
-            <div class="form-group"><span class="hint" style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-secondary);">Visibility</span><label class="check-row" for="wifiHidden"><input type="checkbox" id="wifiHidden"> Hidden network</label></div>
+            <div class="form-group"><span class="hint" style="font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-secondary);">Visibility</span><label class="check-row" for="wifiHidden"><input type="checkbox" id="wifiHidden"> Hidden network</label></div>
           </div>
         </div>
         <div class="mode-panel" id="mode-vcard" role="tabpanel" aria-labelledby="tab-vcard" hidden>
@@ -192,7 +192,7 @@
         <div class="form-grid">
           <div class="form-group"><label for="logoFile">Logo image</label><input type="file" id="logoFile" accept="image/*"><span class="hint">Placed in the centre on a background-coloured pad. Adding one raises error correction to H.</span></div>
           <div class="form-group"><label for="logoSize">Logo width (% of code)</label><input type="number" id="logoSize" value="20" min="10" max="30" step="1" inputmode="numeric"><span class="calc-error" id="logoSize-err"></span></div>
-          <div class="form-group"><span class="hint" style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-secondary);">&nbsp;</span><button type="button" class="calc-btn calc-btn--secondary" id="logoRemove" disabled>Remove logo</button></div>
+          <div class="form-group"><span class="hint" style="font-family:var(--font-mono);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-secondary);">&nbsp;</span><button type="button" class="calc-btn calc-btn--secondary" id="logoRemove" disabled>Remove logo</button></div>
         </div>
 
         <div class="calc-btn-row">

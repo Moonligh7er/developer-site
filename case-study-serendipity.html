@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Case Study: Synchro-City&trade; | dev://portfolio</title>
-  <meta name="description" content="How one developer built a Bluetooth-powered proximity social app that matches compatible people within 50 meters using over 30 psychological frameworks — computed locally, never transmitted.">
+  <meta name="description" content="How one developer is building a Bluetooth social discovery app, in development: compatibility scored on the phone with about 30 psychology frameworks as heuristics, and nothing shown until both people say yes. The web demo uses simulated people.">
   <meta name="theme-color" content="#07070d">
   <link rel="icon" type="image/png" href="img/moonlit-logo.png">
   <link rel="canonical" href="https://moonligh7er.github.io/developer-site/case-study-serendipity.html">
@@ -13,7 +13,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Case Study: Synchro-City™ (Digital Serendipity) — Bluetooth-Powered Social Discovery",
-    "description": "How one developer built a proximity social discovery app using over 30 psychological frameworks, computed on-device, with an architecture designed so the server learns as little as possible.",
+    "description": "How one developer is building a Bluetooth social discovery app that scores compatibility on the phone with about 30 psychology frameworks as heuristics. In development and not yet tested between two phones.",
     "author": {"@type": "Person", "name": "Michael Wylde"},
     "url": "https://moonligh7er.github.io/developer-site/case-study-serendipity.html",
     "image": "https://moonligh7er.github.io/developer-site/og-image.png"
@@ -21,12 +21,12 @@
   </script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Case Study: Synchro-City™ | dev://portfolio">
-  <meta property="og:description" content="Bluetooth-powered social discovery. Over 30 psychological frameworks, computed locally, never transmitted.">
+  <meta property="og:description" content="Bluetooth-based social discovery, in development. About 30 psychology frameworks, scored on the phone as heuristics.">
   <meta property="og:url" content="https://moonligh7er.github.io/developer-site/case-study-serendipity.html">
   <meta property="og:image" content="https://moonligh7er.github.io/developer-site/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Case Study: Synchro-City™">
-  <meta name="twitter:description" content="Bluetooth-powered social discovery. Over 30 psychological frameworks, computed locally, never transmitted.">
+  <meta name="twitter:description" content="Bluetooth-based social discovery, in development. About 30 psychology frameworks, scored on the phone as heuristics.">
   <meta name="twitter:image" content="https://moonligh7er.github.io/developer-site/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,15 +160,16 @@
         <h1 class="heading-xl glitch">Synchro-City&trade;</h1>
         <p class="case-study__subtitle" style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); font-style: italic; margin-top: 0.25rem; margin-bottom: 1rem;">Digital Serendipity</p>
         <p class="text-body mt-2" style="max-width: 55ch;">
-          Bluetooth-powered social discovery. Designed to match compatible people within 50 meters
-          using over 30 psychological frameworks of resonance &mdash; computed locally,
-          never transmitted. Real encounters instead of swipe theater. Built for builders,
-          introverts, and neurodivergent thinkers.
+          Bluetooth-based social discovery, in development, with no profiles to browse.
+          Your phone notices someone within Bluetooth range whose interests fit yours,
+          scored on the device with about 30 psychology frameworks as heuristics, and
+          both of you say yes before anything is shown. Built for builders, introverts,
+          and neurodivergent thinkers who'd rather meet by chance.
         </p>
         <div class="case-study__meta">
-          <div>Status <span>Launched to Web &middot; Alpha</span></div>
+          <div>Status <span>In Development &middot; Web Demo</span></div>
           <div>Role <span>Solo Developer</span></div>
-          <div>Stack <span>BLE &middot; On-Device ML &middot; X25519 &middot; Mobile (in development)</span></div>
+          <div>Stack <span>BLE &middot; On-Device Scoring &middot; X25519 &middot; React Native (in development)</span></div>
         </div>
       </header>
 
@@ -177,23 +178,17 @@
         <p class="case-study__section-label">The Problem</p>
         <h2 class="case-study__h2">An epidemic of loneliness in cities of millions</h2>
         <p>
-          The US Surgeon General called it an epidemic. More than half of adults describe
-          themselves as lonely. One in four have zero close friends &mdash; double the rate
-          from 1990. Time spent at "third places" &mdash; the cafes, bookstores, and bars
-          where strangers used to become friends &mdash; has collapsed. And many of the apps
-          built to solve this have arguably made it worse.
+          Cities are full of people who could matter to each other and never find out.
         </p>
         <p>
-          Dating apps reduce human compatibility to a photo and a swipe. LinkedIn reduces
-          it to a job title. Algorithmic feeds reward performance, not presence. The
+          Most social apps sort people by a photo or a job title. The
           person who could become your cofounder, your mentor, your closest friend was
           in the same cafe as you last Tuesday. Neither of you knew.
         </p>
         <p>
           The technology to help has existed for a decade. Bluetooth Low Energy in
-          every pocket. Enough compute power on a mid-range phone to run real psychological
-          models locally. What seemed to be missing was an app built to respect the user
-          instead of farming them.
+          every pocket. Enough compute on a mid-range phone to score compatibility locally.
+          What seemed to be missing was an app built around respect for the person using it.
         </p>
       </section>
 
@@ -202,20 +197,16 @@
         <p class="case-study__section-label">By the Numbers</p>
         <div class="stat-grid">
           <div class="stat-block">
-            <p class="stat-block__number">30+</p>
-            <p class="stat-block__label">Psychological Frameworks</p>
+            <p class="stat-block__number">~30</p>
+            <p class="stat-block__label">Psychology Frameworks, as Heuristics</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">49</p>
+            <p class="stat-block__number">40+</p>
             <p class="stat-block__label">Service Modules</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">50m</p>
-            <p class="stat-block__label">Proximity Range</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__number">6</p>
-            <p class="stat-block__label">Feature Categories</p>
+            <p class="stat-block__number">24 h</p>
+            <p class="stat-block__label">Chat Expiry</p>
           </div>
           <div class="stat-block">
             <p class="stat-block__number">5</p>
@@ -226,16 +217,8 @@
             <p class="stat-block__label">Beacon ID Rotation</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">0</p>
-            <p class="stat-block__label">Location Data Transmitted</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__number">E2EE</p>
-            <p class="stat-block__label">All Communication</p>
-          </div>
-          <div class="stat-block">
-            <p class="stat-block__number">$0</p>
-            <p class="stat-block__label">Free Tier</p>
+            <p class="stat-block__number">X25519</p>
+            <p class="stat-block__label">Key Exchange, Unaudited</p>
           </div>
         </div>
       </section>
@@ -249,28 +232,31 @@
           No feed to scroll. You set a transmission &mdash; what you're working on, what
           you're curious about, what kind of connection you're seeking &mdash; and your
           phone broadcasts an encrypted fingerprint over Bluetooth Low Energy. Other
-          phones running the app within 50 meters do the same.
+          phones running the app within Bluetooth range do the same.
         </p>
         <p>
-          When two transmissions resonate, both devices compute it at the same time,
-          independently, on-device. If the score clears the threshold, you each feel a
-          haptic pulse. Look up. They're across the room. You decide what happens next.
+          When two transmissions resonate, each phone works it out on its own, from an
+          encrypted fingerprint the other sent over Bluetooth. If the score clears the
+          threshold, you feel a haptic pulse scaled to the match. The other person gets a
+          ping with the score and none of your details, and nothing more is shown until
+          you both say yes. Look up. They could be across the room. You decide what
+          happens next.
         </p>
         <p>
           This is the oldest form of human connection &mdash; being in the same place at
-          the same time &mdash; finally given the technology it deserves. Real encounters
-          instead of swipe theater. Chemistry instead of curation.
+          the same time &mdash; finally given the technology it deserves. Chemistry instead
+          of curation.
         </p>
       </section>
 
       <!-- How Matching Works -->
       <section class="case-study__section reveal">
         <p class="case-study__section-label">How Matching Works</p>
-        <h2 class="case-study__h2">Over 30 frameworks, computed on your phone.</h2>
+        <h2 class="case-study__h2">About 30 frameworks, scored on your phone.</h2>
         <p>
-          The resonance engine draws on over 30 psychological frameworks spanning fifty
-          years of research and theory &mdash; some strongly validated, some more speculative
-          and treated as lenses rather than verdicts. Big Five personality. Schwartz values theory.
+          The resonance engine draws on about 30 psychology frameworks, used as scoring
+          heuristics &mdash; some strongly validated, some more speculative and treated as
+          lenses rather than verdicts. Big Five personality. Schwartz values theory.
           Jungian cognitive functions. Attachment theory. Kegan developmental stages.
           Polyvagal theory. Flow theory. Broaden-and-build. Self-determination theory.
           Interpersonal circumplex. Complementarity hypothesis. Optional astrology for
@@ -285,9 +271,11 @@
         </p>
         <p>
           Every inference happens on your phone. Every comparison happens on your phone.
-          The server never sees your personality, your location, or who you met. The
-          math runs where you are. The frameworks themselves sit on top of a broader
-          on-device services layer &mdash; proximity, signaling, safety, memory, surfacing,
+          What leaves the phone is smaller, but it isn't nothing: a ping carries the
+          score, and the code has a planned server sync, not yet set up, that would
+          store encounters (both rotating beacon IDs, timestamps, and the score) and
+          glyphs. The math runs where you are. The frameworks themselves sit on top of a
+          broader services layer &mdash; proximity, signaling, safety, memory, surfacing,
           and monetization all isolated into their own modules, so the resonance engine
           stays a single focused responsibility rather than a tangled monolith.
         </p>
@@ -296,20 +284,24 @@
       <!-- Privacy as Architecture -->
       <section class="case-study__section reveal">
         <p class="case-study__section-label">Privacy as Architecture</p>
-        <h2 class="case-study__h2">Safety isn't a feature &mdash; it's the foundation</h2>
+        <h2 class="case-study__h2">Safety meant as the foundation, not a feature</h2>
         <p>
-          Beacon IDs rotate every fifteen minutes so a device is hard to follow across a
-          city. Resonance scoring happens on-device, so the server has nothing worth
-          subpoenaing. Communications use X25519 key exchange for end-to-end encryption
-          &mdash; meaning Moonlit Social Labs can't read your messages even if compelled.
-          Metadata gets stripped before anything leaves the device.
+          Beacon IDs rotate every fifteen minutes so a device is harder to follow across
+          a city. Resonance scoring happens on the phone. Chat and revealed transmissions
+          are encrypted with an X25519 key exchange (XSalsa20-Poly1305, via tweetnacl),
+          but that code has never run between two real phones and hasn't had a security
+          audit, so I don't make encryption promises yet. The app does read your
+          location, including in the background, and turns it into a rough geohash on the
+          phone; nothing in the code uploads it.
         </p>
         <p>
-          A buddy beacon lets a trusted friend monitor encounters in real time. Boundary
-          normalization makes "not right now" feel natural instead of confrontational.
-          The glyph reputation system surfaces signal without storing a surveillance
-          record. Every one of these decisions sits in the architecture, not in a privacy
-          policy that could quietly change next quarter.
+          A buddy check-in is sketched in the code, but today its alerts only reach
+          your own phone and there's no screen to link a friend, so I don't count it as
+          a safety feature yet. Boundary normalization makes "not right now" feel natural
+          instead of confrontational. Glyphs give reputation as one word, not a star
+          rating. I want these decisions to sit in the architecture, not in a privacy
+          policy that could quietly change next quarter. The code doesn't fully get there
+          yet.
         </p>
         <div class="verdict">
           <p>
@@ -317,7 +309,9 @@
             are, who you are, or who you met, the feature doesn't ship.
           </p>
           <p class="dim">
-            Privacy engineering. Not privacy theater.
+            The code doesn't meet that rule yet: accounts sign in with email, and the
+            planned sync would store encounters and link rotating beacon IDs to accounts.
+            Squaring the two is open work.
           </p>
         </div>
       </section>
@@ -335,10 +329,10 @@
           deeper, and only to each other.
         </p>
         <p>
-          The app grows with you because it's measuring you growing. A connection made
-          at the Surface layer looks different six months later at the Character layer,
-          because by then the behavioral fingerprint has been sharpened by a hundred
-          small interactions neither of you had to think about.
+          The app is meant to grow with you by measuring you growing. A connection made
+          at the Surface layer should look different by the time it reaches the Character
+          layer, because by then the behavioral fingerprint has many more small
+          interactions behind it.
         </p>
         <p>
           Progressive disclosure is also a safety mechanism. Strangers don't need access
@@ -350,41 +344,44 @@
       <!-- The Hard Parts -->
       <section class="case-study__section reveal">
         <p class="case-study__section-label">The Hard Parts</p>
-        <h2 class="case-study__h2">What made this difficult</h2>
+        <h2 class="case-study__h2">What makes this difficult</h2>
+        <p>None of this has run between two real phones yet. Discovery has only been checked against simulated beacons, so read these as the problems the code is written to handle, not results.</p>
         <ul class="challenge-list">
           <li>
-            <strong>BLE mesh that survives mobile background mode</strong>
+            <strong>Keeping Bluetooth alive in mobile background mode</strong>
             <span>iOS and Android both aggressively kill Bluetooth activity when an app is
-            backgrounded. Building a proximity experience that keeps detecting, scoring,
-            and pinging while the phone is in a pocket &mdash; without draining the
-            battery in an afternoon &mdash; meant designing a duty-cycled scanning
-            strategy that negotiates between radio wake-ups, OS-level constraints, and
-            the user's reasonable expectation that their phone still works tomorrow.</span>
+            backgrounded. The design is a duty-cycled scanning strategy that negotiates
+            between radio wake-ups, OS-level constraints, and the user's reasonable
+            expectation that their phone still works tomorrow, so the app can keep
+            detecting, scoring, and pinging from a pocket without draining the battery in
+            an afternoon. Whether it holds up on real phones is untested.</span>
           </li>
           <li>
-            <strong>On-device personality modeling without melting the battery</strong>
-            <span>Over 30 psychological frameworks, inferred from behavior, compared across
-            every nearby transmission, in real time, on consumer hardware. The whole thing
-            has to stay within a thermal and energy envelope that doesn't announce itself
-            to the user. The win was making the expensive computation lazy and the cheap
-            screening aggressive &mdash; most candidates never make it to the full scoring
-            pass.</span>
+            <strong>On-device scoring without melting the battery</strong>
+            <span>About 30 psychology frameworks, used as heuristics, inferred from behavior
+            and compared across nearby transmissions on consumer hardware. It has to stay
+            within a thermal and energy envelope that doesn't announce itself to the user.
+            The approach is to make the cheap screening aggressive and the expensive
+            computation lazy: a quick pre-filter on compact fingerprints runs first, and
+            full scoring waits until both people say yes. Battery and heat on real phones
+            haven't been measured.</span>
           </li>
           <li>
             <strong>Rotating beacon IDs without losing connection continuity</strong>
             <span>The privacy requirement says every device reshuffles its identifier on a
             fifteen-minute clock. The usability requirement says an in-progress encounter
-            shouldn't suddenly forget who it was talking to. Threading that needle meant a
-            handoff protocol that preserves an ephemeral session identity across rotations
-            without ever exposing a long-lived one to the network.</span>
+            shouldn't suddenly forget who it was talking to. Threading that needle needs a
+            handoff that carries an ephemeral session identity across rotations without
+            exposing a long-lived one to the network. That handoff isn't built yet.</span>
           </li>
           <li>
             <strong>Privacy-preserving safety infrastructure</strong>
             <span>Buddy beacons, boundary normalization, glyph reputation, and panic flows
             all have to work without a central server that knows who is where. A platform
             that treats abuse as a real problem normally leans on a surveillance stack to
-            catch it. Building equivalent protections with zero server-side visibility
-            into location or identity is the research problem, not the feature list.</span>
+            catch it. Building equivalent protections without one is the research problem,
+            and it's the least finished part: buddy and SOS alerts only reach your own
+            phone today.</span>
           </li>
           <li>
             <strong>Accessibility-first UX for neurodivergent thinkers</strong>
@@ -396,14 +393,15 @@
             cost. Design decisions as accessibility engineering.</span>
           </li>
           <li>
-            <strong>Relay fallback without giving the server anything worth having</strong>
+            <strong>Relay fallback that's useful without being trusted</strong>
             <span>Bluetooth LE is unreliable &mdash; iOS backgrounds it, crowds attenuate
             it, and two phones across a noisy bar might miss each other even at two
-            meters. A WebSocket relay fills the gap for edge cases. The hard part is
-            making a server useful without making it trustworthy: the relay carries
-            sealed traffic between ephemeral beacon IDs, can't decrypt a single byte,
-            can't correlate sessions across rotations, and has nothing to hand over
-            under subpoena except encrypted bytes it couldn't read anyway.</span>
+            meters. A WebSocket relay fills the gap. The goal is a server that's useful
+            without being trusted, and the code isn't there yet: chat and revealed
+            transmissions are encrypted before they reach it, but handshake messages travel
+            as plain JSON, so the relay can see beacon IDs, message types, and the score in
+            a ping. Until direct Bluetooth writes are wired up, every handshake goes through
+            the relay.</span>
           </li>
         </ul>
       </section>
@@ -415,40 +413,39 @@
         <p>
           Bluetooth Low Energy as the discovery layer. Every device broadcasts an
           encrypted transmission fingerprint with a rotating beacon ID. Every device
-          runs the resonance engine locally, so the comparison never leaves the phone.
-          Communications use X25519 for key exchange and end-to-end encryption; the
-          server is a relay, not a reader.
+          runs the resonance engine locally, so the scoring happens on the phone. Chat and
+          revealed transmissions are encrypted with X25519 key exchange before they reach
+          the relay; that code hasn't been audited or tested between two phones.
         </p>
         <p>
-          The whole system is specified as an open protocol &mdash; the Tavern Protocol
-          &mdash; so proximity-based human discovery can outlive any one app. Adaptive
-          power management handles the battery story. Haptic feedback scaled to
-          resonance strength handles the notification story. A glyph system handles the
-          reputation story without needing a surveillance log. The web experience is
-          live in alpha; mobile apps are in development.
+          The system is written up as a protocol &mdash; the Tavern Protocol &mdash; in the
+          hope that proximity-based human discovery can outlive any one app; the spec
+          isn't public yet. Adaptive power management handles the battery story. Haptic
+          feedback scaled to resonance strength handles the notification story. One-word
+          glyphs handle the reputation story instead of star ratings. The web demo is
+          live and walks through the flow with simulated people; the phone apps are in
+          development and haven't run on a phone.
         </p>
         <div class="tech-tags">
           <span class="tech-tag">Bluetooth LE</span>
-          <span class="tech-tag">On-Device ML</span>
+          <span class="tech-tag">On-Device Scoring</span>
           <span class="tech-tag">X25519</span>
-          <span class="tech-tag">E2E Encryption</span>
-          <span class="tech-tag">Zero-Knowledge</span>
           <span class="tech-tag">Tavern Protocol</span>
           <span class="tech-tag">Rotating Beacons</span>
           <span class="tech-tag">Haptics</span>
           <span class="tech-tag">Adaptive Power</span>
           <span class="tech-tag">Supabase</span>
           <span class="tech-tag">PostgreSQL</span>
-          <span class="tech-tag">iOS</span>
-          <span class="tech-tag">Android</span>
-          <span class="tech-tag">Web Alpha</span>
+          <span class="tech-tag">React Native</span>
+          <span class="tech-tag">Expo</span>
+          <span class="tech-tag">Web Demo</span>
         </div>
       </section>
 
       <!-- Verdict -->
       <section class="case-study__section reveal">
         <p class="case-study__section-label">Verdict</p>
-        <h2 class="case-study__h2">The anti-swipe</h2>
+        <h2 class="case-study__h2">An engine for serendipity</h2>
         <p>
           Synchro-City is a bet that people are hungry for something most social apps
           have trained them to forget: that the most important encounters of
@@ -462,8 +459,9 @@
           design failure, not a market opportunity.
         </p>
         <p class="dim">
-          Launched to web. Mobile in development. The mesh is just starting to form &mdash;
-          and it only works if people show up and broadcast.
+          In development. The web demo walks through the flow with simulated people, and
+          the phone apps haven't run between two real phones yet. The mesh hasn't started
+          to form &mdash; and it only works if people show up and broadcast.
         </p>
       </section>
 

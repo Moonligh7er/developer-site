@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Case Study: Entropic Tarot&trade; | dev://portfolio</title>
-  <meta name="description" content="How I built a tarot app powered by physical entropy — harvesting randomness from 3 device sensors, SHA-256 hashed, fed through HMAC-DRBG for cryptographically strong shuffles.">
+  <meta name="description" content="How I built a tarot app that seeds every shuffle with noise from the device's microphone, camera and touch, hashed with SHA-256 and SHA-512 into a standards-based cryptographic generator (HMAC-DRBG). Six historical decks, free readings.">
   <meta name="theme-color" content="#07070d">
   <link rel="icon" type="image/png" href="img/moonlit-logo.png">
   <link rel="canonical" href="https://moonligh7er.github.io/developer-site/case-study-entropic.html">
@@ -13,7 +13,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Case Study: Entropic Tarot™ — A Tarot App Built on Physical Entropy",
-    "description": "How I built a tarot app powered by physical entropy from device sensors, with cryptographically strong shuffles.",
+    "description": "How I built a tarot app powered by physical entropy from device sensors, with a standards-based cryptographic generator.",
     "author": {"@type": "Person", "name": "Michael Wylde"},
     "url": "https://moonligh7er.github.io/developer-site/case-study-entropic.html",
     "image": "https://moonligh7er.github.io/developer-site/og-image.png"
@@ -161,16 +161,16 @@
         <h1 class="heading-xl glitch">Entropic Tarot&trade;</h1>
         <p class="text-body mt-2" style="max-width: 55ch;">
           A tarot app powered by real physical entropy. Three device sensors,
-          <span class="highlight">cryptographically strong shuffles</span>, three historic decks
-          spanning 535 years, and the conviction that spiritual practice and scientific
+          <span class="highlight">a standards-based cryptographic generator</span>, six historical
+          decks from 1760 to 1909, and the conviction that spiritual practice and scientific
           integrity make each other stronger.
         </p>
         <div class="case-study__meta">
-          <div>Status <span>In Development</span></div>
+          <div>Status <span>Closed Beta</span></div>
           <div>Role <span>Solo Developer</span></div>
           <div>Stack <span>React &middot; Express &middot; Capacitor</span></div>
-          <div>Price <span>Free</span></div>
-          <div>Data Collected <span>None</span></div>
+          <div>Price <span>Free readings &middot; AI on credits</span></div>
+          <div>Sensor Data <span>Stays on Device</span></div>
         </div>
       </header>
 
@@ -179,18 +179,18 @@
         <p class="case-study__section-label">The Premise</p>
         <h2 class="case-study__h2">A false choice worth questioning</h2>
         <p>
-          Most tarot apps I've tried make the same compromise. The spiritual ones tend to
-          use Math.random() and dress it up with animations. The technical ones tend to strip
+          The tarot apps I've tried seemed to make the same compromise. The spiritual ones put
+          their effort into the animation. The technical ones tend to strip
           away everything that makes tarot meaningful as a practice. Both sides assume you have
           to choose: either take it seriously as a tool for reflection, or take it seriously
           as engineering. Never both.
         </p>
         <p>
           I don't think that assumption holds. A shuffle that draws from <em class="highlight">real physical
-          entropy</em> &mdash; harvested from the noise floor of your device's microphone, the
-          thermal fluctuations in your camera sensor, the chaos of your touch patterns &mdash;
+          entropy</em> &mdash; harvested from the noisy low bits of your device's microphone
+          signal, the shot noise in your camera sensor, the micro-timing of your touch &mdash;
           is, I'd argue, more scientifically rigorous <em>and</em> more spiritually honest than a
-          pseudorandom number generator seeded by a timestamp.
+          generator seeded by a timestamp.
         </p>
         <p>
           The entropy isn't decoration. It's the point. If you believe randomness carries
@@ -209,24 +209,24 @@
             <p class="stat-block__label">Entropy Sources</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">3</p>
-            <p class="stat-block__label">Historic Decks</p>
+            <p class="stat-block__number">6</p>
+            <p class="stat-block__label">Historical Decks</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">535</p>
-            <p class="stat-block__label">Years of Tradition</p>
+            <p class="stat-block__number">9</p>
+            <p class="stat-block__label">Spreads</p>
           </div>
           <div class="stat-block">
             <p class="stat-block__number">78</p>
             <p class="stat-block__label">Cards per Deck</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">0</p>
-            <p class="stat-block__label">Data Collected</p>
+            <p class="stat-block__number">20+</p>
+            <p class="stat-block__label">Free Lessons</p>
           </div>
           <div class="stat-block">
-            <p class="stat-block__number">256</p>
-            <p class="stat-block__label">Bit Hash Depth</p>
+            <p class="stat-block__number">512</p>
+            <p class="stat-block__label">Bit Seed</p>
           </div>
         </div>
       </section>
@@ -234,7 +234,7 @@
       <!-- The Entropy Pipeline -->
       <section class="case-study__section reveal">
         <p class="case-study__section-label">The Core Idea</p>
-        <h2 class="case-study__h2">From sensor noise to provable randomness</h2>
+        <h2 class="case-study__h2">From sensor noise to an unpredictable shuffle</h2>
         <p>
           The entropy pipeline is the heart of the application. Three physical sensors feed
           raw chaos into a cryptographic funnel designed to produce shuffles that can't be
@@ -243,32 +243,35 @@
         <p>
           <strong>Microphone:</strong> ambient audio captured at high sample rates contains
           thermal noise from the ADC circuit itself &mdash; tiny fluctuations in electron
-          flow that are, for practical purposes, unpredictable. The app samples this noise
-          floor, not your voice.
+          flow that are, for practical purposes, unpredictable. The app keeps only the lowest
+          four bits of each sample, the noisy low bits of the signal. It doesn't filter out
+          speech; the bits are hashed on your device and thrown away.
         </p>
         <p>
           <strong>Camera:</strong> even with the lens covered, CMOS sensors produce shot noise
           from photon arrival statistics and read noise from the amplification circuit.
-          Each frame is a unique thermal fingerprint.
+          The app keeps only the lowest two bits of each color channel, sampled every 300
+          milliseconds.
         </p>
         <p>
-          <strong>Touch:</strong> human motor control is inherently chaotic. The microsecond
-          timing between touch events, the sub-pixel position drift, the pressure
-          variations &mdash; these are biometric entropy that's very hard to simulate.
+          <strong>Touch:</strong> human motor control is inherently chaotic. The micro-timing
+          between touch events, the sub-pixel position drift, the pressure variations &mdash;
+          these are very hard to reproduce on purpose.
         </p>
         <p>
-          All three streams are concatenated and run through SHA-256 to produce a
-          uniform, high-entropy seed. That seed feeds HMAC-DRBG &mdash; the deterministic
-          random bit generator specified in NIST SP 800-90A &mdash; which produces the
-          actual shuffle sequence. The result is deterministic but unguessable: given the
+          All three streams are pooled and run through SHA-256. That digest is combined
+          with 64 bytes of the operating system's own randomness and hashed again with
+          SHA-512, giving a 512-bit seed. The seed feeds HMAC-DRBG &mdash; the deterministic
+          random bit generator described in NIST SP 800-90A &mdash; which drives a
+          Fisher-Yates shuffle of all 78 cards. The result is deterministic but unguessable: given the
           same entropy input, you'd get the same shuffle, but in practice no one can predict
           or reconstruct that input.
         </p>
         <p class="dim">
-          Many tarot apps use Math.random(), a fast pseudorandom generator that was never
-          meant for cryptographic use. A 78-card deck has more possible orderings than there
-          are atoms in the observable universe; the goal here is enough real entropy behind
-          each shuffle that every reading is effectively one of a kind.
+          A 78-card deck has about 1.13 &times; 10<sup>115</sup> possible orderings, more than
+          there are atoms in the observable universe. The seed is 512 bits so that every one
+          of them can be reached; the goal is enough real entropy behind each shuffle that
+          every reading is effectively one of a kind.
         </p>
       </section>
 
@@ -282,30 +285,36 @@
             <span>Browsers throttle microphone access. iOS suspends background audio capture.
             Android fragments sensor APIs across manufacturers. Camera access requires user
             permission even for noise-floor sampling. Each platform actively fights you for
-            doing something sensors weren't designed for. The fallback chain &mdash; mic to camera
-            to touch to Web Crypto API &mdash; has to be seamless and invisible.</span>
+            doing something sensors weren't designed for. Every sensor is optional: the
+            operating system's own randomness (through the Web Crypto API) goes into every
+            shuffle, and whichever sensors you allow add to it. That has to work with any mix
+            of permissions.</span>
           </li>
           <li>
-            <strong>Offline-first PWA with real-time astronomy</strong>
-            <span>The app calculates planetary positions client-side using astronomy-engine &mdash;
-            real orbital mechanics, not lookup tables. That means computing Keplerian elements,
-            perturbation corrections, and coordinate transformations entirely in the browser.
-            Moon phase, planetary hours, void-of-course periods &mdash; all calculated from
-            ephemeris data without a server call. The core experience works in airplane mode.</span>
+            <strong>On-device astronomy</strong>
+            <span>The app computes tonight's moon phase and the current positions of the Sun,
+            Moon and planets out to Neptune on the device with astronomy-engine &mdash; real
+            orbital models, not lookup tables, with no server call. The moon phase suggests a
+            moon spread; the planetary positions go to the AI reading as context. The library
+            loads only when one of those is needed.</span>
           </li>
           <li>
-            <strong>535 years of esoteric knowledge in structured data</strong>
-            <span>Three historic decks &mdash; Visconti-Sforza (1491), Rider-Waite-Smith (1909),
-            Thoth (2026) &mdash; each with distinct iconographic traditions and interpretive
-            frameworks. Every card maps to Qabalistic paths on the Tree of Life, Hebrew
-            letters, Golden Dawn correspondences, decan-level astrological associations.
-            This isn't a database of keywords. It's an ontology of Western esoteric thought
-            that had to be researched, cross-referenced, and structured by hand.</span>
+            <strong>Six historical decks in structured data</strong>
+            <span>Six historical decks &mdash; from Conver's 1760 Tarot de Marseille to Smith's
+            1909 originals, by way of the Besan&ccedil;on, Grand Etteilla, Doubleday and Picard
+            decks &mdash; each with its own iconographic tradition. The 22 trumps map to Hebrew
+            letters and paths on the Qabalistic Tree of Life; the numbered cards to sephiroth
+            and, from Two to Ten, astrological decans; the court cards to their Golden Dawn
+            titles. On the Grand Etteilla you can turn the Golden Dawn layer off and read in
+            Etteilla's own system. This isn't a database of keywords. It's an ontology of
+            Western esoteric thought that had to be researched, cross-referenced, and
+            structured.</span>
           </li>
           <li>
             <strong>Cross-platform via Capacitor without losing the web</strong>
-            <span>The same codebase ships as a PWA, an iOS app, and an Android app through
-            Capacitor. Sensor access, file system APIs, haptic feedback, and notification
+            <span>The same codebase is built to ship as a PWA and, through Capacitor, as iOS
+            and Android apps. The web app is live now; the Android build isn't published yet
+            and the iOS build hasn't been tested. Sensor access, file system APIs, haptic feedback, and notification
             scheduling all need platform-specific bridges. The web version can't assume
             native capabilities. The native version can't break web semantics. Every feature
             needs three implementations or a graceful degradation path.</span>
@@ -313,11 +322,12 @@
           <li>
             <strong>AI interpretation via SSE streaming</strong>
             <span>Claude generates contextual readings that weave card symbolism, spread
-            position, astronomical timing, and Qabalistic correspondences into coherent
+            position, the current planetary positions, and Qabalistic correspondences into coherent
             interpretation. Streamed via Server-Sent Events so the reading unfolds in
             real time rather than arriving as a wall of text. The prompt engineering alone
             required encoding centuries of interpretive tradition into system context, with
-            the aim of producing responses worthy of the source material.</span>
+            the aim of producing responses worthy of the source material. AI readings need an
+            account and run on credits.</span>
           </li>
         </ul>
       </section>
@@ -327,17 +337,17 @@
         <p class="case-study__section-label">The Knowledge Layer</p>
         <h2 class="case-study__h2">Depth that respects the tradition</h2>
         <p>
-          Many tarot apps give you a paragraph per card. Entropic Tarot gives you the
-          full esoteric stack. Each of the 78 cards maps to a specific path on the
-          Qabalistic Tree of Life, a Hebrew letter with its own symbolic tradition,
-          Golden Dawn ceremonial correspondences, and decan-level astrological
-          associations that connect the card to specific degrees of the zodiac.
+          Entropic Tarot goes past a paragraph per card. Each of the 22 trumps maps to a
+          specific path on the Qabalistic Tree of Life and a Hebrew letter with its own
+          symbolic tradition. Each numbered card from Two to Ten carries its decan,
+          connecting it to ten specific degrees of the zodiac and a planetary ruler, and
+          each court card its Golden Dawn title and span of the zodiac.
         </p>
         <p>
-          The astronomical layer is live. When you pull the Tower during a Mars-Saturn
-          square, the app knows. When you draw the High Priestess on a full moon, that's
-          not coincidence detection &mdash; it's real-time orbital mechanics cross-referenced
-          with traditional planetary rulerships. The astronomy-engine library computes
+          The sky is part of the context. When you ask for an AI reading, the app computes
+          where the Sun, Moon and planets are right now and sends their signs and degrees
+          along with the cards, and the reading is asked to note any transit that lines up
+          with a card's astrological attribution. The astronomy-engine library computes
           actual celestial positions from orbital models, not lookup tables.
         </p>
         <p>
@@ -354,8 +364,10 @@
             of your randomness <em>is</em> a way of caring about the quality of your practice.
           </p>
           <p class="dim">
-            Free. Private by design. Core features work offline. No accounts, no tracking,
-            no data collection. The cards are yours.
+            Free to read, no account needed. Sensor noise stays on your device. The journal
+            can sync end-to-end encrypted with a private code, and AI readings, which need an
+            account and credits, send the reading to the server only when you ask for one.
+            The cards are yours.
           </p>
         </div>
       </section>
@@ -366,16 +378,17 @@
         <h2 class="case-study__h2">How it's built</h2>
         <p>
           React 18 frontend with TypeScript, built via Vite for sub-second HMR and
-          optimized production bundles. Express backend handles AI interpretation
-          requests and SSE streaming. Capacitor wraps the web app for native iOS
-          and Android distribution without maintaining separate codebases.
+          optimized production bundles. Express backend handles email-code sign-in,
+          credits, encrypted journal sync, and AI interpretation requests streamed over
+          SSE. Capacitor wraps the web app for iOS and Android builds without
+          maintaining separate codebases.
         </p>
         <p>
           The entropy system operates as a layered pipeline: sensor collectors feed
-          raw bytes into a mixing pool, SHA-256 compresses the pool into a uniform
-          seed, and HMAC-DRBG expands that seed into the shuffle sequence. Each
-          layer is independently testable. The DRBG implementation passes NIST
-          test vectors.
+          raw bytes into a mixing pool, SHA-256 compresses the pool, SHA-512 mixes
+          that digest with 64 bytes of system randomness into a 512-bit seed, and
+          HMAC-DRBG expands the seed into the shuffle sequence. Each layer is its
+          own module.
         </p>
         <p>
           Styling through Tailwind with Radix UI primitives for accessible,
@@ -394,6 +407,7 @@
           <span class="tech-tag">Radix UI</span>
           <span class="tech-tag">Claude AI</span>
           <span class="tech-tag">SHA-256</span>
+          <span class="tech-tag">SHA-512</span>
           <span class="tech-tag">HMAC-DRBG</span>
           <span class="tech-tag">Railway</span>
         </div>
@@ -406,7 +420,7 @@
         <p>
           The biggest lesson was that the "spiritual vs. scientific" framing is a
           false dichotomy that starts to fall apart once you take both seriously. My
-          hunch is that practitioners will respect genuine cryptographic randomness
+          hunch is that practitioners will respect a shuffle built on real entropy
           more, not less. And the moment you commit to genuine esoteric
           depth, the technical implementation becomes more interesting, not less.
         </p>
@@ -415,13 +429,13 @@
           Every browser, every OS version, every device manufacturer has different
           opinions about when you're allowed to access a microphone, how quickly a
           camera initializes, and whether touch events fire at 60Hz or 120Hz. The
-          fallback chain isn't an edge case &mdash; it's the primary experience for most users.
+          fallback isn't an edge case; it has to be as good as the main path.
         </p>
         <p>
           Running real orbital mechanics client-side was a revelation. astronomy-engine
           is a masterwork of numerical precision &mdash; but it means your app is computing
           planetary positions using algorithms adapted from professional observatory
-          software. On a phone. Offline. The fact that this is even possible in a
+          software. On a phone, with no server call. The fact that this is even possible in a
           browser is something I still find extraordinary.
         </p>
         <p class="dim">

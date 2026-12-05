@@ -606,6 +606,10 @@ a:hover { color: #33e8be; }
 /* Link-styled buttons keep their own text colour on hover */
 a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
 .skip-link{position:absolute;top:-100%;left:1rem;padding:0.75rem 1.5rem;background:#00d4aa;color:#07070d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;z-index:10000;transition:top .2s ease;text-decoration:none}.skip-link:focus{top:.5rem}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
 <style>
 .msl-backlink:hover, .msl-backlink:focus-visible { color: #00d4aa !important; border-color: rgba(0, 212, 170, 0.5) !important; }
@@ -1447,6 +1451,8 @@ a.btn-primary, a.btn-primary:hover { color: var(--bg-deep); }
 
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>
+const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // ── Navbar scroll ──────────────────────────────────────────────────
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
@@ -1483,6 +1489,7 @@ const statsObserver = new IntersectionObserver((entries) => {
       document.querySelectorAll('.stat-number').forEach(el => {
         const target = parseInt(el.dataset.target);
         const suffix = el.dataset.suffix || '';
+        if (REDUCE_MOTION) { el.textContent = target + suffix; return; }
         const duration = 2000;
         const start = performance.now();
         const animate = (now) => {
@@ -1622,8 +1629,20 @@ function typeNextChar() {
   }
 }
 
-// Start typing after a short delay
-setTimeout(typeNextChar, 800);
+// Start typing after a short delay (with reduced motion: show the first scenario in full, no typing)
+if (REDUCE_MOTION) {
+  scenarios[0].forEach(line => {
+    const row = document.createElement('div');
+    row.className = 'line';
+    const span = document.createElement('span');
+    span.className = line.cls;
+    span.textContent = line.text;
+    row.appendChild(span);
+    heroTerminal.appendChild(row);
+  });
+} else {
+  setTimeout(typeNextChar, 800);
+}
 </script>
 
   <script data-goatcounter="https://moonlitsociallabsportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

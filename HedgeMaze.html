@@ -961,6 +961,10 @@ footer a:hover { color: var(--green); }
 .cta-static.pulse-btn { animation: none; }
 .nav-links .cta-static { text-transform: uppercase; letter-spacing: 0.05em; }
 .skip-link{position:absolute;top:-100%;left:1rem;padding:0.75rem 1.5rem;background:#00d4aa;color:#07070d;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;z-index:10000;transition:top .2s ease;text-decoration:none}.skip-link:focus{top:.5rem}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
 </style>
 <style>
 .msl-backlink:hover, .msl-backlink:focus-visible { color: #00d4aa !important; border-color: rgba(0, 212, 170, 0.5) !important; }
@@ -1664,6 +1668,7 @@ footer a:hover { color: var(--green); }
     var canvas = document.getElementById('particles');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var particles = [];
     var count = 60;
 
@@ -1700,7 +1705,7 @@ footer a:hover { color: var(--green); }
         ctx.fillStyle = 'rgba(34, 204, 68, ' + p.a + ')';
         ctx.fill();
       }
-      requestAnimationFrame(draw);
+      if (!reduceMotion) requestAnimationFrame(draw);
     }
     draw();
   })();

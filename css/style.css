@@ -202,6 +202,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   padding: 0 2rem;
 }
 
@@ -255,6 +256,13 @@ body::before {
   text-transform: uppercase;
   transition: color var(--transition-fast);
   position: relative;
+  white-space: nowrap;
+}
+
+/* Tablet portrait and half-width windows (769–960px): tighter spacing keeps the menu on one line */
+@media (min-width: 769px) and (max-width: 960px) {
+  .nav { padding: 0 1.5rem; }
+  .nav__links { gap: 1.1rem; }
 }
 
 .nav__link:hover {

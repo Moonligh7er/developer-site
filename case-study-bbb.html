@@ -247,11 +247,10 @@
         <p class="case-study__section-label">The Solution</p>
         <h2 class="case-study__h2">The canon, queryable, at the speed of service</h2>
         <p>
-          The Service Well holds over 7,000 recipes, built around the
-          working bartender&apos;s mental model: spec, glassware, ice
-          format, garnish, build method and the rest of what gets asked
-          at the rail. The aim is the difference between a recipe and a
-          reference.
+          The Service Well holds over 7,000 recipes, each with
+          ingredients and amounts, method, glass, flavor tags, allergens
+          and dietary flags. The aim is the difference between a recipe
+          and a reference.
         </p>
         <p>
           The interface is engineered for the heat. Voice activation is
@@ -284,11 +283,9 @@
         <p>
           The classics here come from the canon &mdash; the same
           published works any serious bar program owner already trusts.
-          Every recipe shares one structure, so the app can answer
-          questions a recipe alone can&apos;t: <em>what&apos;s the balance profile</em>,
-          <em>what technique does this need</em>, <em>what historical
-          variation am I being asked for here</em>. Sourced facts cited
-          to their masters. Not opinions claiming to be facts.
+          Every recipe shares one structure, so the same drink reads the
+          same way on every shift, whoever is behind the bar. Not
+          opinions claiming to be facts.
         </p>
       </section>
 
@@ -411,13 +408,14 @@
             <strong>A deep schema that doesn&apos;t become a
             data-entry hellscape</strong>
             <span>Many cocktail databases are shallow because depth is
-            expensive to maintain. Modeling that many fields per recipe required
-            a schema that supports semantic queries (<em>find me the
-            balance-profile sibling of this drink</em>) without making
-            curation prohibitive. The win was treating the recipe object
-            as a knowledge artifact, not a row &mdash; with structured
-            citations, technique linkage, and lineage relationships built
-            into the data model from day one.</span>
+            expensive to maintain. The recipe model has 31 data fields,
+            from spec and glass to lineage and food pairings, and no
+            recipe fills them all yet. What can be worked out from the
+            ingredients is: allergens, dietary flags and the drink&apos;s
+            archetype are computed rather than typed in, which keeps
+            curation affordable. Lineage, technique links and structured
+            flavor profiles have a place in the data model but aren&apos;t
+            filled in yet.</span>
           </li>
           <li>
             <strong>Voice that survives a working bar</strong>

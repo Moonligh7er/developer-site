@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-11-03",
+  "retrieved": "2026-12-06",
   "currency": "USD",
   "unit": "per million tokens",
   "review_cadence": "quarterly",
@@ -8,7 +8,7 @@
     "OpenAI": "https://developers.openai.com/api/docs/pricing",
     "Google": "https://aistudio.google.com/docs/pricing",
     "DeepSeek": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "xAI": "https://docs.x.ai/developers/models"
+    "xAI": "https://docs.grok.com/developers/models"
   },
   "notes": [
     "Prices are USD per million tokens, copied by hand from each provider's official pricing page on the retrieved date.",
@@ -22,10 +22,10 @@
   ],
   "models": [
     {
-      "provider": "Anthropic", "family": "Fable", "name": "Claude Fable 5.1", "id": "claude-fable-5-1",
-      "input": 10.00, "output": 50.00, "cached_input": 0.25, "cache_write": 12.50, "cache_write_long": 20.00,
-      "batch_input": 5.00, "batch_output": 25.00, "batch_cached_input": 0.125, "context": 1000000,
-      "notes": "Most capable widely released Claude model. Cache reads are 0.025x input. US-only inference costs 1.1x."
+      "provider": "Anthropic", "family": "Fable", "name": "Claude Fable 5.2", "id": "claude-fable-5-2",
+      "input": 8.00, "output": 40.00, "cached_input": 0.20, "cache_write": 10.00, "cache_write_long": 16.00,
+      "batch_input": 4.00, "batch_output": 20.00, "batch_cached_input": 0.1, "context": 1000000,
+      "notes": "Most capable widely released Claude model. Cache reads are 0.025x input. Fast mode $16 / $80. US-only inference costs 1.1x."
     },
     {
       "provider": "Anthropic", "family": "Opus", "name": "Claude Opus 5.5", "id": "claude-opus-5-5",
@@ -44,15 +44,29 @@
       "input": 0.10, "output": 0.50, "cached_input": 0.01, "cache_write": 0.125, "cache_write_long": 0.20,
       "batch_input": 0.05, "batch_output": 0.25, "batch_cached_input": 0.005, "context": 1000000,
       "long_context": { "over": 100000, "input": 0.50, "output": 2.50, "cached_input": 0.05, "batch_input": 0.25, "batch_output": 1.25, "batch_cached_input": 0.025 },
-      "notes": "Prompts over 100K tokens are billed at $0.50 / $2.50 for the whole request."
+      "notes": "Prompts over 100K tokens are billed at $0.50 / $2.50 for the whole request. US-only inference costs 1.1x."
     },
 
+    {
+      "provider": "OpenAI", "family": "GPT-6", "name": "GPT-6.2 Astra", "id": "gpt-6.2-astra",
+      "input": 8.00, "output": 40.00, "cached_input": 0.40, "cache_write": 10.00, "cache_write_long": 20.00,
+      "batch_input": 4.00, "batch_output": 20.00, "batch_cached_input": 0.2, "context": 1050000,
+      "long_context": { "over": 272000, "input": 16.00, "output": 60.00, "cached_input": 0.80, "batch_input": 8.00, "batch_output": 30.00, "batch_cached_input": 0.4 },
+      "notes": "Flagship. Prompts over 272K tokens cost more."
+    },
+    {
+      "provider": "OpenAI", "family": "GPT-6", "name": "GPT-6.2 Sol", "id": "gpt-6.2-sol",
+      "input": 2.00, "output": 10.00, "cached_input": 0.10, "cache_write": 2.50, "cache_write_long": 5.00,
+      "batch_input": 1.00, "batch_output": 5.00, "batch_cached_input": 0.05, "context": 1050000,
+      "long_context": { "over": 272000, "input": 4.00, "output": 15.00, "cached_input": 0.20, "batch_input": 2.00, "batch_output": 7.50, "batch_cached_input": 0.1 },
+      "notes": "Prompts over 272K tokens cost more."
+    },
     {
       "provider": "OpenAI", "family": "GPT-6", "name": "GPT-6 Astra", "id": "gpt-6-astra",
       "input": 10.00, "output": 50.00, "cached_input": 1.00, "cache_write": 12.50, "cache_write_long": 25.00,
       "batch_input": 5.00, "batch_output": 25.00, "batch_cached_input": 0.5, "context": 1050000,
       "long_context": { "over": 272000, "input": 20.00, "output": 75.00, "cached_input": 2.00, "batch_input": 10.00, "batch_output": 37.50, "batch_cached_input": 1 },
-      "notes": "Flagship. Prompts over 272K tokens cost more."
+      "notes": "Earlier Astra; OpenAI lists GPT-6.2 Astra as the newer, cheaper one. Prompts over 272K tokens cost more."
     },
     {
       "provider": "OpenAI", "family": "GPT-6", "name": "GPT-6.1 Sol", "id": "gpt-6.1-sol",
@@ -77,14 +91,14 @@
       "input": 2.00, "output": 10.00, "cached_input": 0.20, "cache_write": 2.50, "cache_write_long": 5.00,
       "batch_input": 1.00, "batch_output": 5.00, "batch_cached_input": 0.1, "context": 1050000,
       "long_context": { "over": 272000, "input": 4.00, "output": 15.00, "cached_input": 0.40, "batch_input": 2.00, "batch_output": 7.50, "batch_cached_input": 0.2 },
-      "notes": "OpenAI points to GPT-6.1 Sol as the newer Sol model."
+      "notes": "Earlier Sol; GPT-6.2 Sol is the newest."
     },
     {
       "provider": "OpenAI", "family": "GPT-5.6", "name": "GPT-5.6 Sol", "id": "gpt-5.6-sol",
-      "input": 4.00, "output": 20.00, "cached_input": 0.40, "cache_write": 5.00, "cache_write_long": 10.00,
-      "batch_input": 2.00, "batch_output": 10.00, "batch_cached_input": 0.2, "context": 1050000,
-      "long_context": { "over": 272000, "input": 8.00, "output": 30.00, "cached_input": 0.80, "batch_input": 4.00, "batch_output": 15.00, "batch_cached_input": 0.4 },
-      "notes": "Promotional pricing at least through 2026-11-21; OpenAI hasn't published the price after that."
+      "input": 5.00, "output": 30.00, "cached_input": 0.50, "cache_write": 6.25, "cache_write_long": 12.50,
+      "batch_input": 2.50, "batch_output": 15.00, "batch_cached_input": 0.25, "context": 1050000,
+      "long_context": { "over": 272000, "input": 10.00, "output": 45.00, "cached_input": 1.00, "batch_input": 5.00, "batch_output": 22.50, "batch_cached_input": 0.5 },
+      "notes": "Prompts over 272K tokens cost more."
     },
     {
       "provider": "OpenAI", "family": "GPT-5.6", "name": "GPT-5.6 Terra", "id": "gpt-5.6-terra",
@@ -115,56 +129,24 @@
       "input": 0.75, "output": 4.50, "cached_input": 0.075,
       "batch_input": 0.375, "batch_output": 2.25, "batch_cached_input": 0.0375, "context": 400000
     },
-    {
-      "provider": "OpenAI", "family": "GPT-5.4", "name": "GPT-5.4 Nano", "id": "gpt-5.4-nano",
-      "input": 0.20, "output": 1.25, "cached_input": 0.02,
-      "batch_input": 0.10, "batch_output": 0.625, "batch_cached_input": 0.01, "context": 400000
-    },
-    {
-      "provider": "OpenAI", "family": "GPT-5", "name": "GPT-5", "id": "gpt-5",
-      "input": 1.25, "output": 10.00, "cached_input": 0.125,
-      "batch_input": 0.625, "batch_output": 5.00, "batch_cached_input": 0.0625, "context": 400000
-    },
-    {
-      "provider": "OpenAI", "family": "GPT-5", "name": "GPT-5 Mini", "id": "gpt-5-mini",
-      "input": 0.25, "output": 2.00, "cached_input": 0.025,
-      "batch_input": 0.125, "batch_output": 1.00, "batch_cached_input": 0.0125, "context": 400000
-    },
-    {
-      "provider": "OpenAI", "family": "GPT-5", "name": "GPT-5 Nano", "id": "gpt-5-nano",
-      "input": 0.05, "output": 0.40, "cached_input": 0.005,
-      "batch_input": 0.025, "batch_output": 0.20, "batch_cached_input": 0.0025, "context": 400000
-    },
-    {
-      "provider": "OpenAI", "family": "o-series", "name": "o3", "id": "o3",
-      "input": 2.00, "output": 8.00, "cached_input": 0.50,
-      "batch_input": 1.00, "batch_output": 4.00, "batch_cached_input": null, "context": 200000,
-      "notes": "Reasoning model; reasoning tokens bill as output."
-    },
-    {
-      "provider": "OpenAI", "family": "GPT-4.1", "name": "GPT-4.1", "id": "gpt-4.1",
-      "input": 2.00, "output": 8.00, "cached_input": 0.50,
-      "batch_input": 1.00, "batch_output": 4.00, "batch_cached_input": null, "context": 1047576
-    },
-    {
-      "provider": "OpenAI", "family": "GPT-4o", "name": "GPT-4o", "id": "gpt-4o",
-      "input": 2.50, "output": 10.00, "cached_input": 1.25,
-      "batch_input": 1.25, "batch_output": 5.00, "batch_cached_input": null, "context": 128000,
-      "notes": "Older multimodal model."
-    },
-    {
-      "provider": "OpenAI", "family": "GPT-4o", "name": "GPT-4o Mini", "id": "gpt-4o-mini",
-      "input": 0.15, "output": 0.60, "cached_input": 0.075,
-      "batch_input": 0.075, "batch_output": 0.30, "batch_cached_input": null, "context": 128000,
-      "notes": "Older low-cost model."
-    },
 
     {
-      "provider": "Google", "family": "Gemini 4", "name": "Gemini 4 Argon", "id": "gemini-4-argon",
-      "input": 2.00, "output": 10.00, "cached_input": 0.10,
-      "batch_input": 1.00, "batch_output": 5.00, "batch_cached_input": 0.05, "context": 1000000,
-      "changes": [ { "from": "2026-12-01", "input": 4.00, "output": 20.00, "cached_input": 0.20, "batch_input": 2.00, "batch_output": 10.00, "batch_cached_input": 0.1 } ],
-      "notes": "Introductory price through 2026-11-30; $4.00 / $20.00 from 2026-12-01. Implicit caching only. Output includes thinking tokens."
+      "provider": "Google", "family": "Gemini 4", "name": "Gemini 4 Carbon", "id": "gemini-4-carbon",
+      "input": 4.00, "output": 20.00, "cached_input": 0.20,
+      "batch_input": 2.00, "batch_output": 10.00, "batch_cached_input": 0.1, "context": 1048576,
+      "notes": "Gemini 4 Argon requests are served by Carbon at Carbon rates from 2026-12-15."
+    },
+    {
+      "provider": "Google", "family": "Gemini 4", "name": "Gemini 4 Neon", "id": "gemini-4-neon",
+      "input": 3.00, "output": 15.00, "cached_input": 0.15,
+      "batch_input": 1.50, "batch_output": 7.50, "batch_cached_input": 0.075, "context": 1048576,
+      "notes": ""
+    },
+    {
+      "provider": "Google", "family": "Gemini 4", "name": "Gemini 4 Hydrogen", "id": "gemini-4-hydrogen",
+      "input": 1.50, "output": 7.50, "cached_input": 0.075,
+      "batch_input": 0.75, "batch_output": 3.75, "batch_cached_input": 0.0375, "context": 1048576,
+      "notes": ""
     },
     {
       "provider": "Google", "family": "Gemini 3.8", "name": "Gemini 3.8 Flash", "id": "gemini-3.8-flash",
@@ -210,7 +192,7 @@
       "provider": "DeepSeek", "family": "DeepSeek V4", "name": "DeepSeek V4 Pro", "id": "deepseek-v4-pro",
       "input": 1.32, "output": 3.96, "cached_input": 0.044, "context": 1000000,
       "off_peak": { "input": 0.66, "output": 1.98, "cached_input": 0.022 },
-      "notes": "Peak rate (01-04 and 06-10 UTC, Mon-Fri). Off-peak, including weekends, is half: $0.66 / $1.98."
+      "notes": "Peak rate (01-04 and 06-10 UTC, Mon-Fri, except Chinese public holidays). Off-peak, including weekends, is half: $0.66 / $1.98."
     },
     {
       "provider": "DeepSeek", "family": "DeepSeek V4.1", "name": "DeepSeek V4.1 Flash", "id": "deepseek-flash",
@@ -248,12 +230,6 @@
       "input": 1.25, "output": 2.50, "cached_input": 0.20, "context": 1000000,
       "long_context": { "over": 199999, "input": 2.50, "output": 5.00, "cached_input": 0.40 },
       "notes": "Reasoning and non-reasoning variants are priced the same."
-    },
-    {
-      "provider": "xAI", "family": "Grok Build", "name": "Grok Build 0.1", "id": "grok-build-0.1",
-      "input": 1.00, "output": 2.00, "cached_input": 0.20, "context": 256000,
-      "long_context": { "over": 199999, "input": 2.00, "output": 4.00, "cached_input": 0.40 },
-      "notes": "Coding-focused."
     }
   ]
 }

@@ -61,3 +61,46 @@ EclipseEvents.html
 app-only.html
 
 tools/tax-data-2026.json
+
+# --- Final Checks baseline (2026-12-14): files the site doesn't need ---
+# Secrets and signing
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+keystore.properties
+*.mobileprovision
+# Owner and internal docs (backed up to the private owner-docs repo)
+owner/
+# Build output and caches
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+.vercel/
+.netlify/
+.wrangler/
+supabase/.temp/
+*.apk
+*.aab
+*.ipa
+# Working notes, plans and AI assistant files: not needed to run the site
+DEFERRED.md
+TODO.md
+NOTES.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.windsurf/
+# Local logs
+*.log

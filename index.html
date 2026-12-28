@@ -49,14 +49,24 @@
   <a href="#main-content" class="skip-link">Skip to content</a>
 
   <!-- Digital Rain Background -->
+  <style>
+    /* The black hole and the magnetar are big and bright: beside the hero text on wide screens, dimmer behind it on phones. */
+    #home-bg.is-space { opacity: .5; }
+    @media (min-width: 900px) {
+      #home-bg.is-space { opacity: 1; transform: translateX(20%);
+        -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.45) 26%, #000 44%);
+        mask-image: linear-gradient(90deg, transparent, rgba(0,0,0,.45) 26%, #000 44%); }
+    }
+  </style>
   <canvas id="home-bg" style="z-index:-2"></canvas>
   <script>
-    // A different code background on each visit: the jellyfish most often (2 in 6), otherwise
-    // constellation, mycelium, vines & chains or the bonfire. Each at the strength that keeps the hero readable.
+    // A different code background on each visit: the jellyfish most often (2 in 9), otherwise
+    // constellation, mycelium, vines & chains, the bonfire, the waking mushrooms, the black hole or the magnetar. Each at the strength that keeps the hero readable.
     (function () {
-      var pool = [['jellyfish', 0.8], ['jellyfish', 0.8], ['constellation', 0.5], ['mycelium', 0.5], ['vines-and-chains', 0.4], ['bonfire', 0.5]];
+      var pool = [['jellyfish', 0.8], ['jellyfish', 0.8], ['constellation', 0.5], ['mycelium', 0.5], ['vines-and-chains', 0.4], ['bonfire', 0.5], ['mycelium-waking', 0.28], ['black-hole', 0.45], ['magnetar', 0.45]];
       var pick = pool[Math.floor(Math.random() * pool.length)], c = document.getElementById('home-bg');
       c.setAttribute('data-code-bg', pick[0]); c.setAttribute('data-intensity', pick[1]);
+      if (pick[0] === 'black-hole' || pick[0] === 'magnetar') c.className = 'is-space';
     })();
   </script>
 

@@ -1416,6 +1416,28 @@ a.card__platform[aria-disabled="true"]::before {
   .card__tile { width: calc(100% + 3rem); margin: -1.5rem -1.5rem 1.25rem; }
 }
 
+/* Case studies: the app's portfolio tile, beside the title (under it on phones) */
+.case-study__art {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--border);
+  background: #02040a;
+}
+@media (min-width: 860px) {
+  .case-study__header:has(> .case-study__art) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .case-study__header > * { grid-column: 1; }
+  .case-study__header > .case-study__art { grid-column: 2; grid-row: 1 / span 6; margin: 0; }
+}
+
 /* ============================================
    CARD FOCUS FX (js/card-fx.js, portfolio)
    Point at a card or tab into it: it lifts, grows and tilts toward the

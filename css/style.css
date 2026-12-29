@@ -1384,3 +1384,18 @@ a.card__platform[aria-disabled="true"]::before {
   line-height: 1.7;
   color: var(--text-dim);
 }
+
+/* App tile across the top of a portfolio card */
+.card__tile {
+  display: block;
+  width: calc(100% + 4rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  margin: -2rem -2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: #02040a;
+}
+@media (max-width: 380px) {
+  .card__tile { width: calc(100% + 3rem); margin: -1.5rem -1.5rem 1.25rem; }
+}

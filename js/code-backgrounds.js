@@ -1658,10 +1658,13 @@
     [31.8, 35, .5], [24.7, 46.7, .6], [25.2, 55.3, .7], [33.3, 44.4, .6], [35.7, 51.4, .8], [24.9, 67, .8], [31.5, 74.3, .7], [28.6, 77.2, 1], [19, 72.8, 1], [22.6, 88.4, .85], [13, 77.6, .8], [13.1, 80.3, .65], [23.8, 90.4, .8], [13.8, 100.5, .75], [10.8, 106.7, .7], [21, 105.8, .5], [1.35, 103.8, .7], [3.1, 101.7, .6], [-6.2, 106.8, .95], [-7.3, 112.7, .5], [14.6, 121, .85], [22.3, 114.2, .9], [23.1, 113.3, .9], [31.2, 121.5, 1], [39.9, 116.4, .95], [30.6, 104, .7], [30.6, 114.3, .65], [34.3, 109, .5], [25, 121.5, .65], [37.5, 127, .95], [35.7, 139.7, 1], [34.7, 135.5, .8], [43, 141, .4], [43.1, 131.9, .3], [55, 83, .4], [56.8, 60.6, .4], [-33.9, 151.2, .65], [-37.8, 145, .6], [-27.5, 153, .45], [-32, 115.9, .4], [-36.8, 174.8, .4], [21.3, -157.9, .35]];
 
   // The night side of the Earth, turning. City lights, dawn on the right-hand limb, auroras round
-  // the north, and signals arcing from city to city.
+  // the north, and signals arcing from city to city. Satellites go round it as they really do: six
+  // planes tilted 55 degrees and evenly turned (GPS), which cross one another, and one ring over the
+  // equator that keeps pace with the ground (geostationary). The tilted ones go round twice a day.
+  // Only the heights are drawn closer in than life.
   class LivingEarth {
     static cell = 7; get code() { return { rain: .5, floor: 5 }; }
-    layout(W, H) { const land = W > H; return { cx: W * .5, cy: H * (land ? .56 : .5), R: Math.min(H * .43, W * .43) }; }
+    layout(W, H) { const land = W > H; return { cx: W * .5, cy: H * .5, R: land ? Math.min(H * .345, W * .27) : W * .345 }; }
     init(W, H, cell, cols, rows) {
       noiseTable(); this.stars = new Stars(W, H, 3200); this.L = this.layout(W, H); this.arcs = []; this.next = 0;
       if (!LivingEarth.map) {
@@ -1680,6 +1683,17 @@
     }
     // a place on the turning globe: [screen x, screen y, depth] at height h above the ground (in radii)
     at(la, lo, h) { const { cx, cy, R } = this.L, a = la * .01745, b = (lo - this.spin) * .01745, x = Math.cos(a) * Math.sin(b), Y = Math.sin(a), Z = Math.cos(a) * Math.cos(b), [c, s] = this.tl; return [cx + x * h * R, cy - (Y * c - Z * s) * h * R, Y * s + Z * c]; }
+    // a place on an orbit: tilt i, turned by n, u along it, r Earth radii out: [screen x, screen y, depth]
+    orb(i, n, u, r) { const { cx, cy, R } = this.L, a = Math.cos(u), b = Math.sin(u) * Math.cos(i), x = a * Math.sin(n) + b * Math.cos(n), Y = Math.sin(u) * Math.sin(i), Z = a * Math.cos(n) - b * Math.sin(n), [c, s] = this.tl; return [cx + x * r * R, cy - (Y * c - Z * s) * r * R, Y * s + Z * c]; }
+    orbits(F, p, t, cell, W) {
+      const { cx, cy, R } = this.L, day = 2.4 * .01745 * t, P = [], hid = q => q[2] < 0 && Math.hypot(q[0] - cx, q[1] - cy) < R * 1.02;
+      for (let k = 0; k < 6; k++) P.push([.96, k * 1.0472 + .3, 1.36, 4, 2 * day + k * .7, k % 2 ? p.c2 : p.c4]);
+      P.push([0, 0, Math.min(1.8, W * .47 / R), 14, day, p.c3]);
+      for (const [i, n, r, sats, go, c] of P) {
+        let a = this.orb(i, n, 0, r); for (let k = 1; k <= 120; k++) { const b = this.orb(i, n, k * .05236, r); if (!hid(a) && !hid(b)) seg(F, a, b, cell * .9, c, b[2] > 0 ? .85 : .42); a = b; }
+        for (let k = 0; k < sats; k++) { const u = go + k * 6.2832 / sats, q = this.orb(i, n, u, r); if (hid(q)) continue; const f = q[2] > 0 ? 1 : .55; let e = q; for (let m = 1; m < 5; m++) { const g = this.orb(i, n, u - m * .035, r); if (!hid(g)) seg(F, e, g, cell, c, f * (1 - m / 5)); e = g; } F.dot(q[0], q[1], cell * 1.15, mix(c, WHITE, .75), 1.5 * f); F.glow(q[0], q[1], cell * 3, c, .5 * f); }
+      }
+    }
     step(dt, t, W, H) {
       this.L = this.layout(W, H); this.spin = 12 - t * 2.4; this.next -= dt;
       if (this.next <= 0 && this.arcs.length < 9) {
@@ -1704,7 +1718,7 @@
         if (c > .02) put(d, K, gold, Math.min(2.2, c * 2.6) * (1 - .7 * dawn) * (.55 + .45 * z) * (.88 + .12 * Math.sin(t * 3 + K)));
         put(d, K, air, lim ** 5 * .5 * (.35 + clamp01(px[k + 4] + .6))); if (dawn > 0) { put(d, K, mix([90, 160, 255], g > .5 ? [190, 220, 170] : [120, 180, 255], .6), dawn * (.4 + cloud)); }
       }
-      for (const [r, tl, sp, n, c] of [[1.34, .24, .12, 5, p.c2], [1.6, .3, -.07, 4, p.c4]]) sigil(F, cx, cy, R * r, t, c, .5, { flat: tl, rings: [[1, sp, 7]], runes: [[n * 9, 1.03, sp]], vis: (x, y) => y < cy && Math.hypot(x - cx, y - cy) < R * 1.01 ? 0 : 1 });
+      this.orbits(F, p, t, cell, W);
       // auroras: curtains standing on an oval round the magnetic pole
       for (let ring = 0; ring < 2; ring++) for (let k = 0; k < 150; k++) {
         const lo = k * 2.4 + ring, w = nz(k / 150 + ring * .4, t * .011 + ring * .3), la = 67 + ring * 5 + 7 * (w - .5) + 2 * Math.sin(k * .16 + t * .4), I = Math.max(0, nz(k / 75 + t * .012, .7 + ring * .2 + t * .009) - .3) * 1.5, a = this.at(la, lo, 1.005); if (a[2] < -.42) continue;

@@ -1415,3 +1415,161 @@ a.card__platform[aria-disabled="true"]::before {
 @media (max-width: 380px) {
   .card__tile { width: calc(100% + 3rem); margin: -1.5rem -1.5rem 1.25rem; }
 }
+
+/* ============================================
+   CARD FOCUS FX (js/card-fx.js, portfolio)
+   Point at a card or tab into it: it lifts, grows and tilts toward the
+   pointer, its tile materializes out of code in a panel that opens from its
+   edge, and every other card dissolves into glyphs tinted by its own content.
+   Only for mouse and pen (the script sets .fx-cards on <html>); on touch
+   screens and without JS the tile stays in the card as above.
+   ============================================ */
+@property --fx-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --fx-lift { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fx-scale { syntax: '<number>'; inherits: false; initial-value: 1; }
+
+.fx-cards .card { --fx-rgb: 0, 212, 170; }
+.fx-cards .card--violet { --fx-rgb: 139, 92, 246; }
+.fx-cards .card--amber { --fx-rgb: 212, 160, 32; }
+.fx-cards .card--rose { --fx-rgb: 196, 74, 138; }
+
+/* Once a grid's scroll-in stagger has played, one transform carries lift, size and tilt.
+   --fx-delay staggers the code wave by each card's distance from the one in focus. */
+.fx-cards .card-grid.fx-live > .card {
+  transform: perspective(1100px) translateY(var(--fx-lift)) scale(var(--fx-scale)) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg));
+  transition:
+    --fx-p 0.8s cubic-bezier(0.5, 0, 0.2, 1) var(--fx-delay, 0s),
+    filter 0.7s ease var(--fx-delay, 0s),
+    --fx-lift 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--fx-delay, 0s),
+    --fx-scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--fx-delay, 0s),
+    border-color 0.4s ease, box-shadow 0.5s ease, opacity 0.5s ease;
+}
+
+/* The card in focus */
+.fx-cards .card-grid.fx-live > .card.is-active {
+  --fx-lift: -10px;
+  --fx-scale: 1.04;
+  z-index: 20;
+  overflow: visible;
+  border-color: rgba(var(--fx-rgb), 0.5);
+  box-shadow: 0 30px 70px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(var(--fx-rgb), 0.14), 0 0 60px rgba(var(--fx-rgb), 0.2);
+  transition:
+    --fx-p 0.45s cubic-bezier(0.3, 0, 0.2, 1), filter 0.45s ease,
+    --fx-lift 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25), --fx-scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    border-color 0.3s ease, box-shadow 0.5s ease, opacity 0.4s ease;
+}
+.fx-cards .card-grid.fx-live > .card.is-leaving { z-index: 19; overflow: visible; }
+.fx-cards .card.is-active::before {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(var(--fx-rgb), 0.9), transparent);
+}
+
+/* Every other card: seen only through a field of glyphs, so it reads as code tinted by its
+   own content (its text becomes brighter lines of glyphs). The gradient layer keeps it whole
+   until --fx-p sweeps it away from the card in focus (--fx-ang); the field drifts a row at a
+   time. The mask also hides anything hanging outside the card, so the script never masks a
+   card while its tile's panel is open. */
+.fx-cards .card.fx-masked {
+  -webkit-mask-image: var(--fx-glyphs), linear-gradient(var(--fx-ang, 180deg), transparent calc(var(--fx-p) * 150% - 50%), #000 calc(var(--fx-p) * 150%));
+          mask-image: var(--fx-glyphs), linear-gradient(var(--fx-ang, 180deg), transparent calc(var(--fx-p) * 150% - 50%), #000 calc(var(--fx-p) * 150%));
+  -webkit-mask-size: var(--fx-glyph-w) var(--fx-glyph-h), 100% 100%;
+          mask-size: var(--fx-glyph-w) var(--fx-glyph-h), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat;
+          mask-repeat: repeat, no-repeat;
+  -webkit-mask-position: var(--fx-gx, 0px) var(--fx-gy, 0px), 0 0;
+          mask-position: var(--fx-gx, 0px) var(--fx-gy, 0px), 0 0;
+  animation: fx-code-drift 9s steps(24) infinite;
+}
+.fx-cards .card.fx-masked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(var(--fx-rgb), 0.16), rgba(var(--fx-rgb), 0.03) 60%, rgba(var(--fx-rgb), 0.09));
+  opacity: var(--fx-p);
+}
+.fx-cards .card-grid.fx-live > .card.fx-coded {
+  --fx-p: 1;
+  --fx-scale: 0.97;
+  filter: blur(0.6px) brightness(2.1) contrast(1.25) saturate(1.4);
+}
+@keyframes fx-code-drift {
+  to {
+    -webkit-mask-position: var(--fx-gx, 0px) calc(var(--fx-gy, 0px) + var(--fx-glyph-h)), 0 0;
+            mask-position: var(--fx-gx, 0px) calc(var(--fx-gy, 0px) + var(--fx-glyph-h)), 0 0;
+  }
+}
+
+/* The tile's panel: hidden until its card is in focus, then opened above the card (or below
+   when there's no room) and drawn by the script's canvas; the <img> is only its source. */
+.fx-cards .card__holo {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: calc(100% + 1px);
+  height: 240px;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background: #02040a;
+  border: 1px solid rgba(var(--fx-rgb), 0.42);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 60px -10px rgba(var(--fx-rgb), 0.38), 0 30px 70px -12px rgba(0, 0, 0, 0.7);
+}
+.fx-cards .card__holo--up { bottom: calc(100% + 1px); top: auto; border-bottom: 0; }
+.fx-cards .card__holo--down { top: calc(100% + 1px); bottom: auto; border-top: 0; }
+.fx-cards .card__holo.is-on { visibility: visible; }
+.fx-cards .card.is-active > .card__holo.is-on { pointer-events: auto; }
+.fx-cards .card__holo > .card__tile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  opacity: 0;
+}
+.fx-cards .card__holo.is-static > .card__tile { opacity: 1; }
+.fx-cards .card__holo > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fx-cards .card__holo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px);
+}
+
+/* Rim light and soft glow that follow the pointer across the card in focus */
+.fx-cards .card__sheen {
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.fx-cards .card.is-active > .card__sheen { opacity: 1; }
+.fx-cards .card__sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--fx-mx, 50%) var(--fx-my, 0%), rgba(var(--fx-rgb), 1), rgba(var(--fx-rgb), 0) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask-composite: exclude;
+}
+.fx-cards .card__sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(480px circle at var(--fx-mx, 50%) var(--fx-my, 0%), rgba(var(--fx-rgb), 0.1), transparent 60%);
+}
